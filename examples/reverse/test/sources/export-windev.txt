@@ -1,0 +1,2183 @@
+Partie 1 › Fenêtre WINDEV
+
+
+
+
+                            BENEF_FEN
+                              Image
+
+
+
+
+17/11/2026                     eddas2   1
+Partie 1 › Fenêtre WINDEV › BENEF_FEN › Informations générales
+
+
+                                                                                        BENEF_FEN
+                                                                         Informations générales
+ BENEF_FEN                                                  Mise à jour d'un benéficiaire
+
+
+ Fichier physique                                           Y:\Api Comtat\test Louis\eddas2\BENEF_FEN.wdw
+ Libellé                                                    Mise à jour d'un benéficiaire
+ Créé par                                                   MASSE
+ Date de création                                           17/09/2003 10:51:59
+ Dernière modification par                                  developpement3@idefix.fr
+ Date dernière modification                                 06/05/2026 10:25:19
+ Titre                                                      FR:     Bénéficiaires d'honoraires
+ Type fenêtre                                               Fenêtre libre
+ Mode ouverture (Desktop)                                   Centrée par rapport à l'écran
+
+
+
+
+ Position X                             10        Position Y                                 10      Largeur          801        Hauteur   538
+
+
+
+ Visible                                                             Barre de titre                            Menu système
+ Icône réduction                                                     Icône agrandissement                      Icône aide ctx.
+ Barre de message                                                    Détourer le fond                          Mode 9 images
+ Redimensionnable                                                    Avec grip                                 Grip dans image
+ Déplace/fond                                                        Sauve position                            Ascenseur auto.
+ Gestion grande police                                               Thème XP
+ Ctx. HFSQL indép.
+
+
+
+ Etat initial                                               Actif
+ Curseur survol                                             0
+ Copie d'écran                                              Oui
+
+
+
+
+17/11/2026                                                                                        eddas2                                         2
+Partie 1 › Fenêtre WINDEV › BENEF_FEN › Informations générales
+
+ Unité des tailles                                          Plateforme unique desktop OU mobile
+ Ancrage au contenu                                         <Aucun>
+ Opacité                                                    100
+ Titre personnalisé                                         Non
+ Titre perso. : hauteur                                     30
+ Titre perso. : Affiche le titre                            Oui
+ Pos. Menu Perso                                            Non
+ Icône de fermeture                                         Oui
+ Type cadre                                                 Double
+ Transparence Vista                                         Non
+ Transparence gérée par Vista                               Non
+ Appliquer le thème du projet                               <Défaut>
+ Grisé : Utiliser couleur perso.                            Non
+ Grisé : Algo pour images                                   <Défaut>
+ Style du menu                                              <Système>
+ Mode bulle d'aide                                          Non
+ Mode Bulle : Point chaud                                   Haut gauche
+ Mode Bulle : Décalage X                                    0
+ Mode Bulle : Décalage Y                                    0
+ Optimisations                                              Comme le projet
+ Valide auto.                                               0
+ Lib. + tps restant                                         Oui
+ Pos. X Menu                                                6
+ Pos. Y Menu                                                28
+ Texte Markdown                                             Non
+ Mode menu ctx.                                             <Aucun>
+ M.C.U.                                                     Oui
+ Anim. Ouverture                                            0
+ Anim. Fermeture                                            0
+ Durée Anim. Ouverture                                      100
+ Durée Anim. Fermeture                                      50
+ Adapte Taille contenu                                      Non
+ Assombri quand inactif                                     Oui
+ Déplace souris sur bouton par défaut                       Non
+
+
+
+
+17/11/2026                                                                                  eddas2   3
+Partie 1 › Fenêtre WINDEV › BENEF_FEN › Informations générales
+
+ Compact. barres outils                                     Non
+
+
+
+
+Statistiques de la fenêtre
+                    Champ de saisie                                           3       Libellé            1
+                    Bouton                                                    6       Table              1
+                    Combo                                                     1       Colonne de table   10
+                    Case barre de message                                     1
+
+Nombre d'éléments dans la fenêtre : 23
+
+
+
+
+                                                                        BENEF_FEN
+                                                                 Informations sur les champs
+
+
+Fenêtre : BENEF_FEN
+
+
+
+
+17/11/2026                                                                   eddas2                       4
+                                                                   AIDE
+                                                         FERMER
+                                                                                                                                                            CPRECH
+                                                                                                                                                 RAISRECH
+
+
+
+
+                                              MODIFIER
+                                                                                                                                                                     BDISRECH
+
+
+
+
+                                    NOUVEAU
+
+
+             SUPPRIME
+                        SELECTION
+
+
+
+
+17/11/2026
+                                                                                                      LIBCOMMENT
+                                                                                                                                       Libellé
+
+
+
+
+                                                                                             Bouton
+                                                                                                                                                                                                          Champ de saisie
+
+
+
+
+                                                                                                                                                                                Position X
+
+                                                                                                                                                 31
+                                                                                                                                                            470
+                                                                                                                                                                     511
+
+
+
+
+                                                                                                                                                                                Position Y
+                                                                                                                                                 15
+                                                                                                                                                            15
+                                                                                                                                                                     15
+
+
+
+
+                                                                                                                   Position X
+                                                                                                                                                                                Largeur
+
+
+
+
+                                                                                                      1
+                                                                                                                                                            40
+                                                                                                                                                 202
+                                                                                                                                                                     154
+
+
+
+
+                                                                              Position X
+
+                                                                                                                                                                                Hauteur
+                                                                                                                   Position Y
+
+
+
+
+             712
+                        712
+                                    712
+                                              712
+                                                         712
+                                                                   765
+                                                                                                                                                                                                                            Partie 1 › Fenêtre WINDEV › BENEF_FEN › Informations sur les champs
+
+
+
+
+                                                                                                                                                 21
+                                                                                                                                                            21
+                                                                                                                                                                     21
+
+
+
+
+                                                                                                      1                                                                         Plan
+                                                                                                                                                 0
+                                                                                                                                                            0
+                                                                                                                                                                     0
+
+
+
+
+                                                                              Position Y
+                                                                                                                   Largeur
+                                                                                                                                                                                Visible
+
+
+
+
+                                                                   5
+
+
+
+
+                        80
+             205
+                                    125
+                                              165
+                                                         450
+                                                                                                      689
+
+
+
+
+                                                                                                                                                                                Etat initial
+                                                                                                                                                 Actif
+                                                                                                                                                            Actif
+                                                                                                                                                                     Actif
+
+
+
+
+                                                                              Largeur                              Hauteur
+                                                                                                      42
+
+
+
+
+             80
+                        80
+                                    80
+                                              80
+                                                         80
+                                                                   30
+                                                                                                                                                                                Touche TAB
+
+
+
+
+eddas2
+                                                                                                                   Plan
+                                                                              Hauteur                                                                                           Type saisie
+                                                                                                                                                 Texte
+                                                                                                                                                            Texte
+                                                                                                                                                                     Texte
+
+
+
+
+                                                                                                      0
+
+
+
+
+             24
+                        24
+                                    24
+                                              24
+                                                         24
+                                                                   30
+
+
+
+
+                                                                                                                   Visible                                                      Multiligne
+
+
+                                                                              Plan                                                                                              Format RTF
+
+
+                                                                                                                                                                                Mot de passe
+             0
+                        0
+                                    0
+                                              0
+                                                         0
+                                                                   0
+
+
+
+
+                                                                                                                   Etat initial
+                                                                                                      Actif
+
+
+
+
+                                                                              Visible
+                                                                                                                                                                                Saisie obligatoire
+                                                                                                                                                 Non
+                                                                                                                                                            Non
+                                                                                                                                                                     Non
+
+
+
+
+                                                                                                                                                                                Mise à blanc
+                                                                                                                   Cadrage horz.
+                                                                                                      Gauche
+
+
+
+
+                                                                              Etat initial
+                        Actif
+                                    Actif
+                                                         Actif
+                                                                   Actif
+
+
+
+
+             Grisé
+                                              Grisé
+
+
+
+
+                                                                                                                                                                                NULL si vide
+
+
+                                                                                                                                                                                Saisie assistée fichier
+
+
+                                                                                                                                                                                Effacement automatique
+
+                                                                              Touche TAB
+                                                                                                                   Cadrage vert.                                                Fin saisie automatique
+                                                                                                      Haut
+
+
+
+
+                                                                                                                                                                                Défilement Horz.
+
+
+                                                                                                                                                                                Défilement vert.
+                                                                                                                   Format RTF
+                                                                              Type bouton
+                                              Validati
+
+
+
+
+             Normal
+                        Normal
+                                    Normal
+                                                                   Interrup
+                                                         Abandon
+
+
+
+
+                                                                                                                                                                                Asc. horizontal
+
+                                                                                                                   Animée par défaut
+                                                                                                                                                                                Asc. vertical
+5
+                                   PROFES
+
+
+
+
+17/11/2026
+                                                                               Table_BENEF
+                                                                                                                        Table
+
+
+
+
+                                                                       Combo
+
+
+
+
+             Table : Table_BENEF
+                                                                                             Position X
+                                                                               1
+
+
+
+                                             Position X
+                                                                                             Position Y
+
+
+
+
+                                   286
+                                                                               49
+
+
+
+
+                                             Position Y
+                                                                                             Largeur
+
+
+
+
+                                   13
+                                                                               705
+
+
+
+
+                                             Largeur                                         Hauteur
+                                                                                                                                Partie 1 › Fenêtre WINDEV › BENEF_FEN › Informations sur les champs
+
+
+
+
+                                                                               431
+
+
+
+
+                                   185
+                                                                                             Plan
+                                             Hauteur
+                                                                               0
+
+
+
+
+                                   24
+
+
+
+
+                                                                                             Visible
+
+                                             Plan
+                                   0
+
+
+
+
+                                                                                             Etat initial
+                                                                               affichag
+
+
+
+
+                                             Visible
+
+                                                                                             Touche TAB
+
+
+
+
+eddas2
+                                             Etat initial
+                                   Actif
+
+
+
+
+                                                                                             Table
+                                                                               Table av
+
+
+
+
+                                             Touche TAB
+                                                                                             Parcours
+
+
+                                                                                             Utiliser HFiltre()
+                                             Table
+                                                                                             Blocage enreg.
+                                   Mémoire
+
+
+
+
+                                                                                             Enregistrement en sortie
+                                             Parcours
+                                                                                             Multisélection
+
+                                             Triée
+                                                                                             Affichage/ascenseur
+
+                                             Avec saisie                                     Asc. proportionnel
+
+
+                                                                                             Bulle ascenseur
+
+                                             Saisie obligatoire
+                                   Non
+
+
+
+
+                                                                                             Saisie cascade
+
+
+                                                                                             Gestion ENTREE
+
+                                             Saisie assistée fichier
+                                                                                             Mémo. config. col.
+
+                                             NULL si vide
+
+                                                                                             Colonne ancrée
+                                             Bulle ascenseur
+                                                                               0
+
+
+
+
+                                             Défilement Horz.                                Compatible 5.5
+6
+Partie 1 › Fenêtre WINDEV › BENEF_FEN › Informations sur les champs
+
+
+         Colonne de table
+
+
+
+
+                                                                                                                                                                                                                                                                                      Saisie assistée fichier
+                                                                                                                             Largeur ajustable
+
+
+                                                                                                                                                 Colonne triable
+
+
+                                                                                                                                                                   Avec recherche
+                                                                                              Fixée à gauche
+
+
+
+
+                                                                                                                                                                                     Cadrage horz.
+
+
+
+
+                                                                                                                                                                                                      Cadrage vert.
+
+
+
+
+                                                                                                                                                                                                                                                   Format RTF
+                                                                                                               Déplaçable
+
+
+
+
+                                                                                                                                                                                                                        Type saisie
+
+
+
+
+                                                                                                                                                                                                                                                                        Avec saisie
+                                                                               Etat initial
+
+
+
+
+                                                                                                                                                                                                                                      Multiligne
+                                                   Largeur
+
+
+
+                                                                   Visible
+
+
+
+
+                                                                                                                                                                                                                                                                Triée
+                                        Type
+ TYPPER                                                      29              affichag                                                                                               Gauche           Centre            Texte
+
+ RAIS                                                        197              Actif                                                                                                 Gauche           Centre            Texte
+
+ PRENOM                                                      146              Actif                                                                                                 Gauche           Centre            Texte
+
+ PROFESSION                                                  100              Actif                                                                                                 Gauche           Centre            Texte
+
+ ADR4A                                                       43               Actif                                                                                                 Gauche           Centre            Texte
+
+ ADR4B                                                       221              Actif                                                                                                 Gauche           Centre            Texte
+
+ BECLEUNIK                                                   139             affichag                                                                                               Droite           Centre           Numériqu
+
+ SIRET                                                       115              Actif                                                                                                 Gauche           Centre            Texte
+
+ CODCOM                                                      49               Actif                                                                                                 Gauche           Centre            Texte
+
+ NOMCOM                                                      221              Actif                                                                                                 Gauche           Centre            Texte
+
+
+
+
+Fenêtre : BENEF_FEN
+
+
+
+
+17/11/2026                                                                                                                  eddas2                                                                                                                                                                              7
+Partie 1 › Fenêtre WINDEV › BENEF_FEN › Informations sur les champs
+
+
+      Bouton : AIDE
+
+ Ordre navigation                                           -1
+ Curseur survol                                             0
+ UI par l'utilisateur                                       Selon fenêtre
+ On/Off                                                     Non
+ Recopie Option menu flèche                                 Non
+ Taux Paral. hauteur                                        0
+ Taux Paral. Y                                              0
+ Épinglé                                                    Non
+ Masquer lors du scrolling                                  Non
+ Ancrage au contenu                                         <Aucun>
+ Retrait gauche                                             0
+ Réduction Ruban                                            Ne pas réduire le bouton
+ Cadrage fonctions gXXX                                     Cadrage ignoré (pour compatibilité)
+ Bulle d'aide                                               FR:   F1 = Aide en ligne
+ Numéro aide                                                0
+ Opacité                                                    100
+ Autorise ChangeGabarit                                     Oui
+ Animer si trop long                                        Non
+ Animée par défaut                                          Oui
+ Mode ellipse                                               <Aucun>
+ Alignement sur l'axe secondaire d'une flexbox              défini par le champ flexbox (auto)
+ Facteur de rétrécissement (flex-shrink)                    0
+ Facteur d'agrandissement (flex-grow)                       0
+ Type flèche                                                <Aucun>
+ Texte Markdown                                             Non
+ Mode menu ctx.                                             <Aucun>
+ Nb. états image                                            1
+ Nb. états fond                                             5
+ Etirement de l'image de fond                               Mode 9 images personnalisé
+ Nb. étapes animation                                       1
+ Largeur Halo                                               0
+
+
+
+
+17/11/2026                                                                                        eddas2   8
+Partie 1 › Fenêtre WINDEV › BENEF_FEN › Informations sur les champs
+
+ Hauteur Halo                                               0
+ Personnaliser le picto AMI                                 Non
+ Indice du picto AMI                                        1
+
+ Ancrage                                                    Droite
+ Taux anc. droite                       1000      Taux anc. bas                           1000       Taux anc. largeur   1000   Taux anc. hauteur   1000
+
+
+
+
+      Champ de saisie : BDISRECH
+
+ Ordre navigation                                           4
+ Curseur survol                                             0
+ UI par l'utilisateur                                       Selon fenêtre
+ Bouton Calendrier                                          Non
+ Bouton Calculatrice                                        Non
+ Bouton Suppression                                         <Aucun>
+ Touche TAB                                                 Accessible par TAB
+ Taux Paral. hauteur                                        0
+ Taux Paral. Y                                              0
+ Épinglé                                                    Non
+ Masquer lors du scrolling                                  Non
+ Ancrage au contenu                                         <Aucun>
+ Cadrage horz.                                              Gauche
+ Position X interne                                         511
+ Largeur interne                                            154
+ Cadrage fonctions gXXX                                     Cadrage ignoré (pour compatibilité)
+ Numéro aide                                                0
+ Opacité                                                    100
+ Autorise ChangeGabarit                                     Oui
+ Format HTML                                                0
+ Sécurité HTML                                              Non
+ Visualisation markdown                                     Non
+
+
+
+
+17/11/2026                                                                                        eddas2                                                   9
+Partie 1 › Fenêtre WINDEV › BENEF_FEN › Informations sur les champs
+
+ Saisie manuscrite                                          Non
+ Taille de saisie                                           26
+ Masque saisie                                              FR:   2
+ Borne dans bulle                                           Non
+ Borne dans texte d'indication                              Non
+ Sélection multiple                                         Non
+ Mode ellipse                                               <Aucun>
+ Lien automatique                                           Non
+ Verifier l'orthographe                                     Non
+ Unicode                                                    Non
+ Alignement sur l'axe secondaire d'une flexbox              défini par le champ flexbox (auto)
+ Facteur de rétrécissement (flex-shrink)                    0
+ Facteur d'agrandissement (flex-grow)                       0
+ Asc. horizontal                                            Jamais
+ Asc. vertical                                              Jamais
+ Complétion système de fichier                              Non
+ Saisie invalide                                            Oui, bloquant
+ Saisie obligatoire (erreur) : Style                        Oui
+ Saisie obligatoire (erreur) : Texte                        Non
+ Saisie obligatoire (erreur) : Picto                        Non
+ Saisie obligatoire (indication) : Picto                    Non
+ Saisie obligatoire (indication) : Texte                    Non
+ Saisie obligatoire (indication) : Style                    Oui
+ Saisie invalide : Picto                                    Non
+ Saisie invalide : Texte                                    Non
+ Saisie invalide : Style                                    Oui
+ Avec focus                                                 Non
+ Historique des saisies                                     Non
+ Valeurs multiples (jetons)                                 Non
+ Autoriser les doublons                                     Non
+ Jeton supprimable                                          Oui
+ Valeur persistante                                         Non
+ Barre d'outils RTF                                         Jamais
+ Texte Markdown                                             Non
+
+
+
+
+17/11/2026                                                                                       eddas2   10
+Partie 1 › Fenêtre WINDEV › BENEF_FEN › Informations sur les champs
+
+ Mode menu ctx.                                             <Aucun>
+ Gestion Euro                                               Non
+ Personnaliser le picto AMI                                 Non
+ Indice du picto AMI                                        1
+ Bouton gauche : Nombre d'états                             1
+ Bouton droit : Nombre d'états                              1
+ Bouton gauche : Largeur                                    0
+ Bouton droit : Largeur                                     0
+ Bouton gauche : Hauteur                                    0
+ Bouton droit : Hauteur                                     0
+ Bouton gauche : Monochrome                                 Couleur monochrome du style
+ Bouton droit : Monochrome                                  Couleur monochrome du style
+
+ Ancrage                                                    <Aucun>
+ Taux anc. droite                       1000      Taux anc. bas                           1000      Taux anc. largeur   1000   Taux anc. hauteur   1000
+
+
+
+
+      Champ de saisie : CPRECH
+
+ Ordre navigation                                           3
+ Curseur survol                                             0
+ UI par l'utilisateur                                       Selon fenêtre
+ Bouton Calendrier                                          Non
+ Bouton Calculatrice                                        Non
+ Bouton Suppression                                         <Aucun>
+ Touche TAB                                                 Accessible par TAB
+ Taux Paral. hauteur                                        0
+ Taux Paral. Y                                              0
+ Épinglé                                                    Non
+ Masquer lors du scrolling                                  Non
+ Ancrage au contenu                                         <Aucun>
+ Cadrage horz.                                              Gauche
+ Position X interne                                         472
+
+
+
+
+17/11/2026                                                                                       eddas2                                                   11
+Partie 1 › Fenêtre WINDEV › BENEF_FEN › Informations sur les champs
+
+ Largeur interne                                            38
+ Cadrage fonctions gXXX                                     Cadrage ignoré (pour compatibilité)
+ Numéro aide                                                0
+ Opacité                                                    100
+ Autorise ChangeGabarit                                     Oui
+ Format HTML                                                0
+ Sécurité HTML                                              Non
+ Visualisation markdown                                     Non
+ Saisie manuscrite                                          Non
+ Taille de saisie                                           5
+ Masque saisie                                              FR:   0
+ Borne dans bulle                                           Non
+ Borne dans texte d'indication                              Non
+ Sélection multiple                                         Non
+ Mode ellipse                                               <Aucun>
+ Lien automatique                                           Non
+ Verifier l'orthographe                                     Non
+ Unicode                                                    Non
+ Alignement sur l'axe secondaire d'une flexbox              défini par le champ flexbox (auto)
+ Facteur de rétrécissement (flex-shrink)                    0
+ Facteur d'agrandissement (flex-grow)                       0
+ Asc. horizontal                                            Jamais
+ Asc. vertical                                              Jamais
+ Complétion système de fichier                              Non
+ Saisie invalide                                            Oui, bloquant
+ Saisie obligatoire (erreur) : Style                        Oui
+ Saisie obligatoire (erreur) : Texte                        Non
+ Saisie obligatoire (erreur) : Picto                        Non
+ Saisie obligatoire (indication) : Picto                    Non
+ Saisie obligatoire (indication) : Texte                    Non
+ Saisie obligatoire (indication) : Style                    Oui
+ Saisie invalide : Picto                                    Non
+ Saisie invalide : Texte                                    Non
+ Saisie invalide : Style                                    Oui
+
+
+
+
+17/11/2026                                                                                        eddas2   12
+Partie 1 › Fenêtre WINDEV › BENEF_FEN › Informations sur les champs
+
+ Avec focus                                                 Non
+ Historique des saisies                                     Non
+ Valeurs multiples (jetons)                                 Non
+ Autoriser les doublons                                     Non
+ Jeton supprimable                                          Oui
+ Valeur persistante                                         Non
+ Barre d'outils RTF                                         Jamais
+ Texte Markdown                                             Non
+ Mode menu ctx.                                             <Aucun>
+ Gestion Euro                                               Non
+ Personnaliser le picto AMI                                 Non
+ Indice du picto AMI                                        1
+ Bouton gauche : Nombre d'états                             1
+ Bouton droit : Nombre d'états                              1
+ Bouton gauche : Largeur                                    0
+ Bouton droit : Largeur                                     0
+ Bouton gauche : Hauteur                                    0
+ Bouton droit : Hauteur                                     0
+ Bouton gauche : Monochrome                                 Couleur monochrome du style
+ Bouton droit : Monochrome                                  Couleur monochrome du style
+
+ Ancrage                                                    <Aucun>
+ Taux anc. droite                       1000      Taux anc. bas                           1000      Taux anc. largeur   1000   Taux anc. hauteur   1000
+
+
+
+
+17/11/2026                                                                                       eddas2                                                   13
+Partie 1 › Fenêtre WINDEV › BENEF_FEN › Informations sur les champs
+
+
+      Bouton : FERMER
+
+ Libellé                                                    FR:   &Quitter
+ Groupe                                                     GROUPE1
+ Ordre navigation                                           9
+ Curseur survol                                             0
+ UI par l'utilisateur                                       Selon fenêtre
+ On/Off                                                     Non
+ Recopie Option menu flèche                                 Non
+ Taux Paral. hauteur                                        0
+ Taux Paral. Y                                              0
+ Épinglé                                                    Non
+ Masquer lors du scrolling                                  Non
+ Ancrage au contenu                                         <Aucun>
+ Retrait gauche                                             0
+ Réduction Ruban                                            Ne pas réduire le bouton
+ Cadrage fonctions gXXX                                     Cadrage ignoré (pour compatibilité)
+ Numéro aide                                                0
+ Opacité                                                    100
+ Autorise ChangeGabarit                                     Oui
+ Animer si trop long                                        Non
+ Animée par défaut                                          Oui
+ Mode ellipse                                               <Aucun>
+ Alignement sur l'axe secondaire d'une flexbox              défini par le champ flexbox (auto)
+ Facteur de rétrécissement (flex-shrink)                    0
+ Facteur d'agrandissement (flex-grow)                       0
+ Type flèche                                                <Aucun>
+ Texte Markdown                                             Non
+ Mode menu ctx.                                             <Aucun>
+ Image                                                      FR:   Y:\Api Comtat\test Louis\eddas2\Gabarits\WD\240 Material Design Blue 2\Material Design Blue 2_Pict_LogOff_16_5.png
+ Nb. états image                                            1
+ Image fond                                                 FR:   Y:\Api Comtat\test Louis\eddas2\Gabarits\WD\240 Material Design Blue 2\Material Design Blue 2_Btn_Std.png
+ Nb. états fond                                             5
+
+
+
+
+17/11/2026                                                                                        eddas2                                                                               14
+Partie 1 › Fenêtre WINDEV › BENEF_FEN › Informations sur les champs
+
+ Etirement de l'image de fond                               Mode 9 images personnalisé
+ Nb. étapes animation                                       1
+ Largeur Halo                                               0
+ Hauteur Halo                                               0
+ Personnaliser le picto AMI                                 Non
+ Indice du picto AMI                                        1
+
+ Ancrage                                                    Droite et bas
+ Taux anc. droite                       1000      Taux anc. bas                           1000       Taux anc. largeur   1000   Taux anc. hauteur   1000
+
+
+
+
+      Libellé : LIBCOMMENT
+
+ Libellé                                                    FR:   Champs de recherche rapide
+ Groupe                                                     GR_RECH
+ Curseur survol                                             0
+ UI par l'utilisateur                                       Selon fenêtre
+ Taux Paral. hauteur                                        0
+ Taux Paral. Y                                              0
+ Épinglé                                                    Non
+ Masquer lors du scrolling                                  Non
+ Ancrage au contenu                                         <Aucun>
+ Cadrage fonctions gXXX                                     Cadrage ignoré (pour compatibilité)
+ Numéro aide                                                0
+ Opacité                                                    100
+ Taille police min                                          0
+ Autorise ChangeGabarit                                     Oui
+ Animer si trop long                                        Non
+ Type saisie                                                Texte
+ Masque saisie                                              FR:   0
+ Mode ellipse                                               <Aucun>
+ Unicode                                                    Non
+
+
+
+
+17/11/2026                                                                                        eddas2                                                   15
+Partie 1 › Fenêtre WINDEV › BENEF_FEN › Informations sur les champs
+
+ Transforme le &                                            Oui
+ Alignement sur l'axe secondaire d'une flexbox              défini par le champ flexbox (auto)
+ Facteur de rétrécissement (flex-shrink)                    0
+ Facteur d'agrandissement (flex-grow)                       0
+ Mise à blanc                                               Oui
+ Texte Markdown                                             Non
+ Personnaliser le picto AMI                                 Non
+ Indice du picto AMI                                        1
+
+ Ancrage                                                    <Aucun>
+ Taux anc. droite                       1000      Taux anc. bas                           1000       Taux anc. largeur   1000   Taux anc. hauteur   1000
+
+
+
+
+      Bouton : MODIFIER
+
+ Libellé                                                    FR:   &Modifier
+ Groupe                                                     GROUPE1
+ Ordre navigation                                           7
+ Curseur survol                                             0
+ UI par l'utilisateur                                       Selon fenêtre
+ On/Off                                                     Non
+ Recopie Option menu flèche                                 Non
+ Taux Paral. hauteur                                        0
+ Taux Paral. Y                                              0
+ Épinglé                                                    Non
+ Masquer lors du scrolling                                  Non
+ Ancrage au contenu                                         <Aucun>
+ Retrait gauche                                             0
+ Réduction Ruban                                            Ne pas réduire le bouton
+ Cadrage fonctions gXXX                                     Cadrage ignoré (pour compatibilité)
+ Numéro aide                                                0
+ Opacité                                                    100
+
+
+
+
+17/11/2026                                                                                        eddas2                                                   16
+Partie 1 › Fenêtre WINDEV › BENEF_FEN › Informations sur les champs
+
+ Autorise ChangeGabarit                                     Oui
+ Animer si trop long                                        Non
+ Animée par défaut                                          Oui
+ Mode ellipse                                               <Aucun>
+ Alignement sur l'axe secondaire d'une flexbox              défini par le champ flexbox (auto)
+ Facteur de rétrécissement (flex-shrink)                    0
+ Facteur d'agrandissement (flex-grow)                       0
+ Type flèche                                                <Aucun>
+ Texte Markdown                                             Non
+ Mode menu ctx.                                             <Aucun>
+ Image                                                      FR:   Y:\Api Comtat\test Louis\eddas2\Gabarits\WD\240 Material Design Blue 2\Material Design Blue 2_Pict_Modify_16_5.png
+ Nb. états image                                            1
+ Image fond                                                 FR:   Y:\Api Comtat\test Louis\eddas2\Gabarits\WD\240 Material Design Blue 2\Material Design Blue 2_Btn_Std.png
+ Nb. états fond                                             5
+ Etirement de l'image de fond                               Mode 9 images personnalisé
+ Nb. étapes animation                                       1
+ Largeur Halo                                               0
+ Hauteur Halo                                               0
+ Personnaliser le picto AMI                                 Non
+ Indice du picto AMI                                        1
+
+ Ancrage                                                    Droite
+ Taux anc. droite                       1000      Taux anc. bas                           1000      Taux anc. largeur                     1000      Taux anc. hauteur                  1000
+
+
+
+
+17/11/2026                                                                                       eddas2                                                                                       17
+Partie 1 › Fenêtre WINDEV › BENEF_FEN › Informations sur les champs
+
+
+      Bouton : NOUVEAU
+
+ Libellé                                                    FR:   &Ajouter
+ Groupe                                                     GROUPE1
+ Ordre navigation                                           6
+ Curseur survol                                             0
+ UI par l'utilisateur                                       Selon fenêtre
+ On/Off                                                     Non
+ Recopie Option menu flèche                                 Non
+ Taux Paral. hauteur                                        0
+ Taux Paral. Y                                              0
+ Épinglé                                                    Non
+ Masquer lors du scrolling                                  Non
+ Ancrage au contenu                                         <Aucun>
+ Retrait gauche                                             0
+ Réduction Ruban                                            Ne pas réduire le bouton
+ Cadrage fonctions gXXX                                     Cadrage ignoré (pour compatibilité)
+ Numéro aide                                                0
+ Opacité                                                    100
+ Autorise ChangeGabarit                                     Oui
+ Animer si trop long                                        Non
+ Animée par défaut                                          Oui
+ Mode ellipse                                               <Aucun>
+ Alignement sur l'axe secondaire d'une flexbox              défini par le champ flexbox (auto)
+ Facteur de rétrécissement (flex-shrink)                    0
+ Facteur d'agrandissement (flex-grow)                       0
+ Type flèche                                                <Aucun>
+ Texte Markdown                                             Non
+ Mode menu ctx.                                             <Aucun>
+ Image                                                      FR:   Y:\Api Comtat\test Louis\eddas2\Gabarits\WD\240 Material Design Blue 2\Material Design Blue 2_Pict_Add_16_5.png
+ Nb. états image                                            1
+ Image fond                                                 FR:   Y:\Api Comtat\test Louis\eddas2\Gabarits\WD\240 Material Design Blue 2\Material Design Blue 2_Btn_Std.png
+ Nb. états fond                                             5
+
+
+
+
+17/11/2026                                                                                        eddas2                                                                            18
+Partie 1 › Fenêtre WINDEV › BENEF_FEN › Informations sur les champs
+
+ Etirement de l'image de fond                               Mode 9 images personnalisé
+ Nb. étapes animation                                       1
+ Largeur Halo                                               0
+ Hauteur Halo                                               0
+ Personnaliser le picto AMI                                 Non
+ Indice du picto AMI                                        1
+
+ Ancrage                                                    Droite
+ Taux anc. droite                       1000      Taux anc. bas                           1000       Taux anc. largeur   1000   Taux anc. hauteur   1000
+
+
+
+
+      Combo : PROFES
+
+ Ordre navigation                                           2
+ Curseur survol                                             0
+ UI par l'utilisateur                                       Selon fenêtre
+ Util. gValeurMémorisée pour valeur                         Non
+ Taux Paral. hauteur                                        0
+ Taux Paral. Y                                              0
+ Épinglé                                                    Non
+ Masquer lors du scrolling                                  Non
+ Cadrage horz.                                              Gauche
+ Cadrage vert.                                              Centre
+ Orientation verticale                                      Non
+ Hauteur liste                                              200
+ Largeur liste                                              183
+ Larg. déroulée perso.                                      Non
+ Hauteur ligne                                              20
+ Retrait gauche                                             2
+ Position X interne                                         286
+ Largeur interne                                            183
+ Cadrage fonctions gXXX                                     Cadrage ignoré (pour compatibilité)
+ Numéro aide                                                0
+
+
+
+
+17/11/2026                                                                                        eddas2                                                   19
+Partie 1 › Fenêtre WINDEV › BENEF_FEN › Informations sur les champs
+
+ Opacité                                                    100
+ Autorise ChangeGabarit                                     Oui
+ Taille de saisie                                           0
+ Type saisie                                                Texte
+ Mode ellipse                                               <Aucun>
+ Unicode                                                    Non
+ Alignement sur l'axe secondaire d'une flexbox              défini par le champ flexbox (auto)
+ Facteur de rétrécissement (flex-shrink)                    0
+ Facteur d'agrandissement (flex-grow)                       0
+ Saisie invalide                                            Oui, bloquant
+ Saisie obligatoire (erreur) : Style                        Oui
+ Saisie obligatoire (erreur) : Texte                        Non
+ Saisie obligatoire (erreur) : Picto                        Non
+ Saisie obligatoire (indication) : Picto                    Non
+ Saisie obligatoire (indication) : Texte                    Non
+ Saisie obligatoire (indication) : Style                    Oui
+ Saisie invalide : Picto                                    Non
+ Saisie invalide : Texte                                    Non
+ Saisie invalide : Style                                    Oui
+ Effacement automatique                                     Non
+ Fin saisie automatique                                     Non
+ Vide si zéro                                               Non
+ Avec focus                                                 Oui
+ Redimensionnable                                           Oui
+ Mémorise la taille                                         Oui
+ Historique des saisies                                     Non
+ Historique des sélections                                  Non
+ gLienActive                                                Non
+ Valeur persistante                                         Non
+ Texte Markdown                                             Non
+ Mode menu ctx.                                             <Aucun>
+ Avec recherche                                             Non
+ Nb. Enreg. Max                                             0
+ 1ère ligne perso.                                          Non
+
+
+
+
+17/11/2026                                                                                       eddas2   20
+Partie 1 › Fenêtre WINDEV › BENEF_FEN › Informations sur les champs
+
+ Personnaliser le picto AMI                                 Non
+ Indice du picto AMI                                        1
+
+ Ancrage                                                    <Aucun>
+ Taux anc. droite                       1000      Taux anc. bas                           1000       Taux anc. largeur   1000   Taux anc. hauteur   1000
+
+
+
+
+      Champ de saisie : RAISRECH
+
+ Ordre navigation                                           1
+ Curseur survol                                             0
+ UI par l'utilisateur                                       Selon fenêtre
+ Bouton Calendrier                                          Non
+ Bouton Calculatrice                                        Non
+ Bouton Suppression                                         <Aucun>
+ Touche TAB                                                 Accessible par TAB
+ Taux Paral. hauteur                                        0
+ Taux Paral. Y                                              0
+ Épinglé                                                    Non
+ Masquer lors du scrolling                                  Non
+ Ancrage au contenu                                         <Aucun>
+ Cadrage horz.                                              Gauche
+ Position X interne                                         31
+ Largeur interne                                            202
+ Cadrage fonctions gXXX                                     Cadrage ignoré (pour compatibilité)
+ Numéro aide                                                0
+ Opacité                                                    100
+ Autorise ChangeGabarit                                     Oui
+ Format HTML                                                0
+ Sécurité HTML                                              Non
+ Visualisation markdown                                     Non
+ Saisie manuscrite                                          Non
+
+
+
+
+17/11/2026                                                                                        eddas2                                                   21
+Partie 1 › Fenêtre WINDEV › BENEF_FEN › Informations sur les champs
+
+ Taille de saisie                                           50
+ Masque saisie                                              FR:   2
+ Borne dans bulle                                           Non
+ Borne dans texte d'indication                              Non
+ Sélection multiple                                         Non
+ Mode ellipse                                               <Aucun>
+ Lien automatique                                           Non
+ Verifier l'orthographe                                     Non
+ Unicode                                                    Non
+ Alignement sur l'axe secondaire d'une flexbox              défini par le champ flexbox (auto)
+ Facteur de rétrécissement (flex-shrink)                    0
+ Facteur d'agrandissement (flex-grow)                       0
+ Asc. horizontal                                            Jamais
+ Asc. vertical                                              Jamais
+ Complétion système de fichier                              Non
+ Saisie invalide                                            Oui, bloquant
+ Saisie obligatoire (erreur) : Style                        Oui
+ Saisie obligatoire (erreur) : Texte                        Non
+ Saisie obligatoire (erreur) : Picto                        Non
+ Saisie obligatoire (indication) : Picto                    Non
+ Saisie obligatoire (indication) : Texte                    Non
+ Saisie obligatoire (indication) : Style                    Oui
+ Saisie invalide : Picto                                    Non
+ Saisie invalide : Texte                                    Non
+ Saisie invalide : Style                                    Oui
+ Avec focus                                                 Non
+ Historique des saisies                                     Non
+ Valeurs multiples (jetons)                                 Non
+ Autoriser les doublons                                     Non
+ Jeton supprimable                                          Oui
+ Valeur persistante                                         Non
+ Barre d'outils RTF                                         Jamais
+ Texte Markdown                                             Non
+ Mode menu ctx.                                             <Aucun>
+
+
+
+
+17/11/2026                                                                                       eddas2   22
+Partie 1 › Fenêtre WINDEV › BENEF_FEN › Informations sur les champs
+
+ Gestion Euro                                               Non
+ Personnaliser le picto AMI                                 Non
+ Indice du picto AMI                                        1
+ Bouton gauche : Nombre d'états                             1
+ Bouton droit : Nombre d'états                              1
+ Bouton gauche : Largeur                                    0
+ Bouton droit : Largeur                                     0
+ Bouton gauche : Hauteur                                    0
+ Bouton droit : Hauteur                                     0
+ Bouton gauche : Monochrome                                 Couleur monochrome du style
+ Bouton droit : Monochrome                                  Couleur monochrome du style
+
+ Ancrage                                                    <Aucun>
+ Taux anc. droite                       1000      Taux anc. bas                           1000       Taux anc. largeur   1000   Taux anc. hauteur   1000
+
+
+
+
+      Bouton : SELECTION
+
+ Libellé                                                    FR:   &Sélection
+ Ordre navigation                                           5
+ Curseur survol                                             0
+ UI par l'utilisateur                                       Selon fenêtre
+ On/Off                                                     Non
+ Recopie Option menu flèche                                 Non
+ Taux Paral. hauteur                                        0
+ Taux Paral. Y                                              0
+ Épinglé                                                    Non
+ Masquer lors du scrolling                                  Non
+ Ancrage au contenu                                         <Aucun>
+ Retrait gauche                                             0
+ Réduction Ruban                                            Ne pas réduire le bouton
+ Cadrage fonctions gXXX                                     Cadrage ignoré (pour compatibilité)
+ Numéro aide                                                0
+
+
+
+
+17/11/2026                                                                                        eddas2                                                   23
+Partie 1 › Fenêtre WINDEV › BENEF_FEN › Informations sur les champs
+
+ Opacité                                                    100
+ Autorise ChangeGabarit                                     Oui
+ Animer si trop long                                        Non
+ Animée par défaut                                          Oui
+ Mode ellipse                                               <Aucun>
+ Alignement sur l'axe secondaire d'une flexbox              défini par le champ flexbox (auto)
+ Facteur de rétrécissement (flex-shrink)                    0
+ Facteur d'agrandissement (flex-grow)                       0
+ Type flèche                                                <Aucun>
+ Texte Markdown                                             Non
+ Mode menu ctx.                                             <Aucun>
+ Image                                                      FR:   Y:\Api Comtat\test Louis\eddas2\Gabarits\WD\240 Material Design Blue 2\Material Design Blue 2_Pict_Apply_16_5.png
+ Nb. états image                                            1
+ Image fond                                                 FR:   Y:\Api Comtat\test Louis\eddas2\Gabarits\WD\240 Material Design Blue 2\Material Design Blue 2_Btn_Std.png
+ Nb. états fond                                             5
+ Etirement de l'image de fond                               Mode 9 images personnalisé
+ Nb. étapes animation                                       1
+ Largeur Halo                                               0
+ Hauteur Halo                                               0
+ Personnaliser le picto AMI                                 Non
+ Indice du picto AMI                                        1
+
+ Ancrage                                                    Droite
+ Taux anc. droite                       1000      Taux anc. bas                           1000      Taux anc. largeur                      1000     Taux anc. hauteur                 1000
+
+
+
+
+17/11/2026                                                                                       eddas2                                                                                      24
+Partie 1 › Fenêtre WINDEV › BENEF_FEN › Informations sur les champs
+
+
+      Bouton : SUPPRIME
+
+ Libellé                                                    FR:   &Supprimer
+ Groupe                                                     GROUPE1
+ Ordre navigation                                           8
+ Curseur survol                                             0
+ UI par l'utilisateur                                       Selon fenêtre
+ On/Off                                                     Non
+ Recopie Option menu flèche                                 Non
+ Taux Paral. hauteur                                        0
+ Taux Paral. Y                                              0
+ Épinglé                                                    Non
+ Masquer lors du scrolling                                  Non
+ Ancrage au contenu                                         <Aucun>
+ Retrait gauche                                             0
+ Réduction Ruban                                            Ne pas réduire le bouton
+ Cadrage fonctions gXXX                                     Cadrage ignoré (pour compatibilité)
+ Numéro aide                                                0
+ Opacité                                                    100
+ Autorise ChangeGabarit                                     Oui
+ Animer si trop long                                        Non
+ Animée par défaut                                          Oui
+ Mode ellipse                                               <Aucun>
+ Alignement sur l'axe secondaire d'une flexbox              défini par le champ flexbox (auto)
+ Facteur de rétrécissement (flex-shrink)                    0
+ Facteur d'agrandissement (flex-grow)                       0
+ Type flèche                                                <Aucun>
+ Texte Markdown                                             Non
+ Mode menu ctx.                                             <Aucun>
+ Image                                                      FR:   Y:\Api Comtat\test Louis\eddas2\Gabarits\WD\240 Material Design Blue 2\Material Design Blue 2_Pict_Delete_16_5.png
+ Nb. états image                                            1
+ Image fond                                                 FR:   Y:\Api Comtat\test Louis\eddas2\Gabarits\WD\240 Material Design Blue 2\Material Design Blue 2_Btn_Std.png
+ Nb. états fond                                             5
+
+
+
+
+17/11/2026                                                                                        eddas2                                                                               25
+Partie 1 › Fenêtre WINDEV › BENEF_FEN › Informations sur les champs
+
+ Etirement de l'image de fond                               Mode 9 images personnalisé
+ Nb. étapes animation                                       1
+ Largeur Halo                                               0
+ Hauteur Halo                                               0
+ Personnaliser le picto AMI                                 Non
+ Indice du picto AMI                                        1
+
+ Ancrage                                                    Droite
+ Taux anc. droite                       1000      Taux anc. bas                          1000      Taux anc. largeur   1000   Taux anc. hauteur   1000
+
+
+
+
+        Table : Table_BENEF
+
+ Libellé                                                    FR:   Table Bénéficiaire
+ Double clic                                                MODIFIER
+ Ordre navigation                                           10
+ Curseur survol                                             0
+ Mode Loupe                                                 Filtre <contient>
+ UI par l'utilisateur                                       Selon fenêtre
+ Taux Paral. hauteur                                        0
+ Taux Paral. Y                                              0
+ Épinglé                                                    Non
+ Masquer lors du scrolling                                  Non
+ Hauteur ligne max.                                         0
+ Hauteur ligne (sans marges)                                14
+ Marge en haut                                              2
+ Marge en bas                                               2
+ Marge à gauche                                             5
+ Marge à droite                                             3
+ Sens                                                       Vertical
+ Retrait gauche                                             0
+ Angle titre                                                0
+ Cadrage fonctions gXXX                                     Tenir compte du cadrage
+
+
+
+
+17/11/2026                                                                                      eddas2                                                   26
+Partie 1 › Fenêtre WINDEV › BENEF_FEN › Informations sur les champs
+
+ Numéro aide                                                0
+ Opacité                                                    100
+ Autorise ChangeGabarit                                     Oui
+ Hauteur des lignes redimensionnable                        Non
+ Sélection multiple                                         Non
+ Bulle sur tronqués                                         Oui
+ Alignement sur l'axe secondaire d'une flexbox              défini par le champ flexbox (auto)
+ Facteur de rétrécissement (flex-shrink)                    0
+ Facteur d'agrandissement (flex-grow)                       0
+ Scroll au pixel                                            Oui
+ Scroll au doigt                                            Non
+ Asc. horizontal                                            Automatique
+ Asc. vertical                                              Toujours visible
+ Mode de sélection                                          Sans sélection
+ Sélect. colonnes                                           Sans sélection
+ Sélect. cellules                                           Sans sélection
+ Ajout éléments supplémentaires                             Non
+ Ajout éléments suppl. par le haut                          Non
+ Nb. max d'éléments supplémentaires                         10000
+ Etat chargement                                            Non
+ Retrait gauche FI détail                                   0
+ FI détail au survol                                        Non
+ Même contenu/ligne                                         Non
+ Aff. résultats                                             Sans affichage
+ Somme                                                      FR:   Somme
+ Moyenne                                                    FR:   Moyenne
+ Compteur                                                   FR:   Compteur
+ Minimum                                                    FR:   Minimum
+ Maximum                                                    FR:   Maximum
+ Sauve position auto                                        Non
+ Ruptures Enroulables                                       Oui
+ Titre multiligne                                           Oui
+ Menu ctx. colonne                                          Oui
+ Texte Markdown                                             Non
+
+
+
+
+17/11/2026                                                                                       eddas2   27
+Partie 1 › Fenêtre WINDEV › BENEF_FEN › Informations sur les champs
+
+ Mode menu ctx.                                             <Aucun>
+ Mémoriser filtres                                          Non
+ Mémoriser tris                                             Non
+ Nb. Enreg. Max                                             0
+ Fichier parcouru                                           BENEF
+ Rub. parcourue                                             BECLEUNIK
+ Ajout/Suppr. dans variable                                 Oui
+ Synchro HFSQL C/S                                          Jamais
+ Personnaliser le picto AMI                                 Non
+ Indice du picto AMI                                        1
+
+ Ancrage                                                    Largeur et hauteur
+ Taux anc. droite                       1000      Taux anc. bas                  1000      Taux anc. largeur   1000   Taux anc. hauteur   1000
+
+
+
+
+Table : Table_BENEF
+
+
+      Colonne de table : Table_BENEF.TYPPER (1)
+
+ Titre                                                      FR:   T
+ Curseur survol                                             0
+ UI par l'utilisateur                                       <Aucun>
+ Bouton Calculatrice                                        Non
+ Hauteur liste                                              0
+ Largeur liste                                              29
+ Larg. déroulée perso.                                      Non
+ Marge en haut                                              0
+ Marge en bas                                               0
+ Marge à gauche                                             0
+ Marge à droite                                             0
+ Retrait gauche                                             0
+
+
+
+
+17/11/2026                                                                              eddas2                                                   28
+Partie 1 › Fenêtre WINDEV › BENEF_FEN › Informations sur les champs
+
+ Numéro aide                                                0
+ Bandeau visible                                            Oui
+ Format HTML                                                0
+ Taille de saisie                                           0
+ Mot de passe                                               Non
+ Mode ellipse                                               <Aucun>
+ Verifier l'orthographe                                     Non
+ Unicode                                                    Non
+ Saisie obligatoire                                         Non
+ Export/Impression                                          Si visible (défaut)
+ Vide si zéro                                               Non
+ Retour à la ligne                                          Non
+ Coche tous dans entête                                     Non
+ Liaison des données                                        BENEF.TYPPER
+
+ Ancrage                                                    <Aucun>
+ Taux anc. droite                       1000      Taux anc. bas                           1000      Taux anc. largeur   0   Taux anc. hauteur   1000
+
+
+
+
+      Colonne de table : Table_BENEF.RAIS (2)
+
+ Titre                                                      FR:   Nom ou Raison sociale
+ Curseur survol                                             0
+ UI par l'utilisateur                                       Selon fenêtre
+ Bouton Calculatrice                                        Non
+ Touche TAB                                                 Accessible par TAB
+ Marge en haut                                              0
+ Marge en bas                                               0
+ Marge à gauche                                             0
+ Marge à droite                                             0
+ Retrait gauche                                             0
+ Numéro aide                                                0
+
+
+
+
+17/11/2026                                                                                       eddas2                                                29
+Partie 1 › Fenêtre WINDEV › BENEF_FEN › Informations sur les champs
+
+ Bandeau visible                                            Oui
+ Format HTML                                                0
+ Taille de saisie                                           80
+ Mot de passe                                               Non
+ Masque saisie                                              FR:   0
+ Mode ellipse                                               <Aucun>
+ Verifier l'orthographe                                     Non
+ Unicode                                                    Non
+ Saisie obligatoire                                         Non
+ Export/Impression                                          Si visible (défaut)
+ Vide si zéro                                               Non
+ Retour à la ligne                                          Non
+ Coche tous dans entête                                     Non
+ Liaison des données                                        BENEF.RAIS
+
+ Ancrage                                                    <Aucun>
+ Taux anc. droite                       1000      Taux anc. bas                   1000      Taux anc. largeur   0   Taux anc. hauteur   1000
+
+
+
+
+      Colonne de table : Table_BENEF.PRENOM (3)
+
+ Titre                                                      FR:   Prénom
+ Curseur survol                                             0
+ UI par l'utilisateur                                       Selon fenêtre
+ Bouton Calculatrice                                        Non
+ Touche TAB                                                 Accessible par TAB
+ Marge en haut                                              0
+ Marge en bas                                               0
+ Marge à gauche                                             0
+ Marge à droite                                             0
+ Retrait gauche                                             0
+ Numéro aide                                                0
+
+
+
+
+17/11/2026                                                                               eddas2                                                30
+Partie 1 › Fenêtre WINDEV › BENEF_FEN › Informations sur les champs
+
+ Bandeau visible                                            Oui
+ Format HTML                                                0
+ Taille de saisie                                           40
+ Mot de passe                                               Non
+ Masque saisie                                              FR:   0
+ Mode ellipse                                               <Aucun>
+ Verifier l'orthographe                                     Non
+ Unicode                                                    Non
+ Saisie obligatoire                                         Non
+ Export/Impression                                          Si visible (défaut)
+ Vide si zéro                                               Non
+ Retour à la ligne                                          Non
+ Coche tous dans entête                                     Non
+ Liaison des données                                        BENEF.PRENOM
+
+ Ancrage                                                    <Aucun>
+ Taux anc. droite                       1000      Taux anc. bas                   1000      Taux anc. largeur   0   Taux anc. hauteur   1000
+
+
+
+
+      Colonne de table : Table_BENEF.PROFESSION (4)
+
+ Titre                                                      FR:   Profession
+ Curseur survol                                             0
+ UI par l'utilisateur                                       Selon fenêtre
+ Bouton Calculatrice                                        Non
+ Touche TAB                                                 Accessible par TAB
+ Marge en haut                                              0
+ Marge en bas                                               0
+ Marge à gauche                                             0
+ Marge à droite                                             0
+ Retrait gauche                                             0
+ Numéro aide                                                0
+
+
+
+
+17/11/2026                                                                               eddas2                                                31
+Partie 1 › Fenêtre WINDEV › BENEF_FEN › Informations sur les champs
+
+ Bandeau visible                                            Oui
+ Format HTML                                                0
+ Taille de saisie                                           30
+ Mot de passe                                               Non
+ Masque saisie                                              FR:   0
+ Mode ellipse                                               <Aucun>
+ Verifier l'orthographe                                     Non
+ Unicode                                                    Non
+ Saisie obligatoire                                         Non
+ Export/Impression                                          Si visible (défaut)
+ Vide si zéro                                               Non
+ Retour à la ligne                                          Non
+ Coche tous dans entête                                     Non
+ Liaison des données                                        BENEF.PROFESSION
+
+ Ancrage                                                    <Aucun>
+ Taux anc. droite                       1000      Taux anc. bas                   1000      Taux anc. largeur   0   Taux anc. hauteur   1000
+
+
+
+
+      Colonne de table : Table_BENEF.ADR4A (5)
+
+ Titre                                                      FR:   CP
+ Curseur survol                                             0
+ UI par l'utilisateur                                       Selon fenêtre
+ Bouton Calculatrice                                        Non
+ Touche TAB                                                 Accessible par TAB
+ Marge en haut                                              0
+ Marge en bas                                               0
+ Marge à gauche                                             0
+ Marge à droite                                             0
+ Retrait gauche                                             0
+ Numéro aide                                                0
+
+
+
+
+17/11/2026                                                                               eddas2                                                32
+Partie 1 › Fenêtre WINDEV › BENEF_FEN › Informations sur les champs
+
+ Bandeau visible                                            Oui
+ Format HTML                                                0
+ Taille de saisie                                           5
+ Mot de passe                                               Non
+ Masque saisie                                              FR:   0
+ Mode ellipse                                               <Aucun>
+ Verifier l'orthographe                                     Non
+ Unicode                                                    Non
+ Saisie obligatoire                                         Non
+ Export/Impression                                          Si visible (défaut)
+ Vide si zéro                                               Non
+ Retour à la ligne                                          Non
+ Coche tous dans entête                                     Non
+ Liaison des données                                        BENEF.ADR4A
+
+ Ancrage                                                    <Aucun>
+ Taux anc. droite                       1000      Taux anc. bas                         1000      Taux anc. largeur   0   Taux anc. hauteur   1000
+
+
+
+
+      Colonne de table : Table_BENEF.ADR4B (6)
+
+ Titre                                                      FR:   Bureau distributeur
+ Curseur survol                                             0
+ UI par l'utilisateur                                       Selon fenêtre
+ Bouton Calculatrice                                        Non
+ Touche TAB                                                 Accessible par TAB
+ Marge en haut                                              0
+ Marge en bas                                               0
+ Marge à gauche                                             0
+ Marge à droite                                             0
+ Retrait gauche                                             0
+ Numéro aide                                                0
+
+
+
+
+17/11/2026                                                                                     eddas2                                                33
+Partie 1 › Fenêtre WINDEV › BENEF_FEN › Informations sur les champs
+
+ Bandeau visible                                            Oui
+ Format HTML                                                0
+ Taille de saisie                                           32
+ Mot de passe                                               Non
+ Masque saisie                                              FR:   0
+ Mode ellipse                                               <Aucun>
+ Verifier l'orthographe                                     Non
+ Unicode                                                    Non
+ Saisie obligatoire                                         Non
+ Export/Impression                                          Si visible (défaut)
+ Vide si zéro                                               Non
+ Retour à la ligne                                          Non
+ Coche tous dans entête                                     Non
+ Liaison des données                                        BENEF.ADR4B
+
+ Ancrage                                                    <Aucun>
+ Taux anc. droite                       1000      Taux anc. bas                          1000      Taux anc. largeur   0   Taux anc. hauteur   1000
+
+
+
+
+      Colonne de table : Table_BENEF.BECLEUNIK (7)
+
+ Titre                                                      FR:   Identifiant de BENEF
+ Curseur survol                                             0
+ UI par l'utilisateur                                       Selon fenêtre
+ Bouton Calculatrice                                        Non
+ Touche TAB                                                 Accessible par TAB
+ Marge en haut                                              0
+ Marge en bas                                               0
+ Marge à gauche                                             0
+ Marge à droite                                             0
+ Retrait gauche                                             0
+ Numéro aide                                                0
+
+
+
+
+17/11/2026                                                                                      eddas2                                                34
+Partie 1 › Fenêtre WINDEV › BENEF_FEN › Informations sur les champs
+
+ Bandeau visible                                            Oui
+ Format HTML                                                0
+ Taille de saisie                                           0
+ Mot de passe                                               Non
+ Masque saisie                                              FR:   +9 999 999 999
+ Mode ellipse                                               <Aucun>
+ Verifier l'orthographe                                     Non
+ Unicode                                                    Non
+ Saisie obligatoire                                         Non
+ Export/Impression                                          Si visible (défaut)
+ Vide si zéro                                               Non
+ Retour à la ligne                                          Non
+ Coche tous dans entête                                     Non
+ Liaison des données                                        BENEF.BECLEUNIK
+
+ Ancrage                                                    <Aucun>
+ Taux anc. droite                       1000      Taux anc. bas                    1000      Taux anc. largeur   0   Taux anc. hauteur   1000
+
+
+
+
+      Colonne de table : Table_BENEF.SIRET (8)
+
+ Titre                                                      FR:   Siret
+ Curseur survol                                             0
+ UI par l'utilisateur                                       Selon fenêtre
+ Bouton Calculatrice                                        Non
+ Touche TAB                                                 Accessible par TAB
+ Marge en haut                                              0
+ Marge en bas                                               0
+ Marge à gauche                                             0
+ Marge à droite                                             0
+ Retrait gauche                                             0
+ Numéro aide                                                0
+
+
+
+
+17/11/2026                                                                                eddas2                                                35
+Partie 1 › Fenêtre WINDEV › BENEF_FEN › Informations sur les champs
+
+ Bandeau visible                                            Oui
+ Format HTML                                                0
+ Taille de saisie                                           14
+ Mot de passe                                               Non
+ Masque saisie                                              FR:   0
+ Mode ellipse                                               <Aucun>
+ Verifier l'orthographe                                     Non
+ Unicode                                                    Non
+ Saisie obligatoire                                         Non
+ Export/Impression                                          Si visible (défaut)
+ Vide si zéro                                               Non
+ Retour à la ligne                                          Non
+ Coche tous dans entête                                     Non
+ Liaison des données                                        BENEF.SIRET
+
+ Ancrage                                                    <Aucun>
+ Taux anc. droite                       1000      Taux anc. bas                   1000      Taux anc. largeur   0   Taux anc. hauteur   1000
+
+
+
+
+      Colonne de table : Table_BENEF.CODCOM (9)
+
+ Titre                                                      FR:   Code INSEE
+ Curseur survol                                             0
+ UI par l'utilisateur                                       Selon fenêtre
+ Bouton Calculatrice                                        Non
+ Touche TAB                                                 Accessible par TAB
+ Marge en haut                                              0
+ Marge en bas                                               0
+ Marge à gauche                                             0
+ Marge à droite                                             0
+ Retrait gauche                                             0
+ Numéro aide                                                0
+
+
+
+
+17/11/2026                                                                               eddas2                                                36
+Partie 1 › Fenêtre WINDEV › BENEF_FEN › Informations sur les champs
+
+ Bandeau visible                                            Oui
+ Format HTML                                                0
+ Taille de saisie                                           5
+ Mot de passe                                               Non
+ Masque saisie                                              FR:   0
+ Mode ellipse                                               <Aucun>
+ Verifier l'orthographe                                     Non
+ Unicode                                                    Non
+ Saisie obligatoire                                         Non
+ Export/Impression                                          Si visible (défaut)
+ Vide si zéro                                               Non
+ Retour à la ligne                                          Non
+ Coche tous dans entête                                     Non
+ Liaison des données                                        BENEF.CODCOM
+
+ Ancrage                                                    <Aucun>
+ Taux anc. droite                       1000      Taux anc. bas                         1000      Taux anc. largeur   0   Taux anc. hauteur   1000
+
+
+
+
+      Colonne de table : Table_BENEF.NOMCOM (10)
+
+ Titre                                                      FR:   Commune ou ville étrangère
+ Curseur survol                                             0
+ UI par l'utilisateur                                       Selon fenêtre
+ Bouton Calculatrice                                        Non
+ Touche TAB                                                 Accessible par TAB
+ Marge en haut                                              0
+ Marge en bas                                               0
+ Marge à gauche                                             0
+ Marge à droite                                             0
+ Retrait gauche                                             0
+ Numéro aide                                                0
+
+
+
+
+17/11/2026                                                                                     eddas2                                                37
+Partie 1 › Fenêtre WINDEV › BENEF_FEN › Informations sur les champs
+
+ Bandeau visible                                            Oui
+ Format HTML                                                0
+ Taille de saisie                                           32
+ Mot de passe                                               Non
+ Masque saisie                                              FR:   0
+ Mode ellipse                                               <Aucun>
+ Verifier l'orthographe                                     Non
+ Unicode                                                    Non
+ Saisie obligatoire                                         Non
+ Export/Impression                                          Si visible (défaut)
+ Vide si zéro                                               Non
+ Retour à la ligne                                          Non
+ Coche tous dans entête                                     Non
+ Liaison des données                                        BENEF.NOMCOM
+
+ Ancrage                                                    <Aucun>
+ Taux anc. droite                       1000      Taux anc. bas                    1000      Taux anc. largeur   0   Taux anc. hauteur   1000
+
+
+
+
+                                                                                  BENEF_FEN
+                                                                                     Code
+
+   Déclarations globales de BENEF_FEN
+procédure BENEF(Gcas,Gok)
+
+// Pour compatibilité 5.5
+MoiMême..Visible=Vrai
+
+global
+
+
+
+
+17/11/2026                                                                                eddas2                                                38
+Partie 1 › Fenêtre WINDEV › BENEF_FEN › Code
+
+
+CleParcours          est une chaîne            // Nom de la clé de parcours
+Valrech              est une chaîne            // Valeur de recherche
+
+
+
+
+   Fermeture de BENEF_FEN
+HDésactiveFiltre("BENEF")
+
+
+
+
+                                                                         BENEF_FEN
+                                                                    Code des champs
+
+   Clic sur AIDE
+
+
+
+
+17/11/2026                                                                    eddas2   39
+Partie 1 › Fenêtre WINDEV › BENEF_FEN › Code des champs
+
+
+WHelp(GFichier_aide)
+
+
+
+
+   Entrée dans BDISRECH
+si CleParcours<>"ADR4B" alors
+    CleParcours="ADR4B"
+    Valrech    =""
+    TableAffiche("Table_BENEF",taDébut)
+fin
+
+
+
+
+   Sortie de BDISRECH
+BDISRECH=""
+
+
+
+
+   A chaque modification de BDISRECH
+Valrech=BDISRECH
+TableAffiche("Table_BENEF",taDébut)
+
+
+
+
+   Entrée dans CPRECH
+si CleParcours<>"ADR4A" alors
+    CleParcours="ADR4A"
+    Valrech    =""
+    TableAffiche("Table_BENEF",taDébut)
+fin
+
+
+
+
+   Sortie de CPRECH
+CPRECH=""
+
+
+
+
+   A chaque modification de CPRECH
+
+
+17/11/2026                                                eddas2   40
+Partie 1 › Fenêtre WINDEV › BENEF_FEN › Code des champs
+
+
+Valrech=CPRECH
+TableAffiche("Table_BENEF",taDébut)
+
+
+
+
+   Clic sur FERMER
+Gok=Faux
+Ferme
+
+
+
+
+   Clic sur MODIFIER
+Gcrebe=Faux
+Ouvre(BENEF1,2,Gcrebe)
+si Gcrebe alors
+    TableAffiche("Table_BENEF",taCourantBandeau)
+fin
+
+
+
+
+   Clic sur NOUVEAU
+Gcrebe=Faux
+Ouvre(BENEF1,1,Gcrebe)
+si Gcrebe=Vrai alors
+    CleParcours="RAIS"
+    Valrech     =BE.RAIS
+    TableAffiche(Table_BENEF,taDébut)
+fin
+si pas Table_BENEF..Vide alors
+    MODIFIER..Etat=Actif; MODIFIER..Visible=Vrai
+    si Gcas<>2 alors
+         SUPPRIME..Etat=Actif; SUPPRIME..Visible=Vrai
+    fin
+sinon
+    MODIFIER..Etat=Grisé; MODIFIER..Visible=Vrai
+    si Gcas<>2 alors
+         SUPPRIME..Etat=Grisé; SUPPRIME..Visible=Vrai
+    fin
+
+
+
+
+17/11/2026                                                eddas2   41
+Partie 1 › Fenêtre WINDEV › BENEF_FEN › Code des champs
+
+
+fin
+
+
+
+
+   Sélection d'une ligne de PROFES
+TableAffiche("Table_BENEF",taDébut)
+
+
+
+
+   Entrée dans RAISRECH
+si CleParcours<>"RAIS" alors
+    CleParcours="RAIS"
+    Valrech    =""
+    TableAffiche("Table_BENEF",taDébut)
+fin
+
+
+
+
+   Sortie de RAISRECH
+RAISRECH=""
+
+
+
+
+   A chaque modification de RAISRECH
+Valrech=RAISRECH
+TableAffiche("Table_BENEF",taDébut)
+
+
+
+
+   Clic sur SELECTION
+Gok=Vrai
+Ferme
+
+
+
+   Clic sur SUPPRIME
+
+
+
+
+17/11/2026                                                eddas2   42
+Partie 1 › Fenêtre WINDEV › BENEF_FEN › Code des champs
+
+
+XTB("HONOR","becleunik",BE.BECLEUNIK,"recherche")
+si HTrouve() alors
+    Beep
+    si OuiNon("Ce bénéficiaire est utilisé. Vous ne pouvez donc pas le supprimer."+RC+"Voulez-vous la liste des dossiers concernés?") alors
+         Gbecle=BECLEUNIK
+         Ouvre(BENEF2)
+         TableAffiche(Table_BENEF,taDébut)
+         retour
+    sinon
+         retour
+    fin
+fin
+// Suppression
+si OuiNon("Voulez-vous supprimer l'enregistrement?") alors
+    TableSupprime(Table_BENEF)
+fin
+si pas Table_BENEF..Vide alors
+    MODIFIER..Etat=Actif; MODIFIER..Visible=Vrai
+    SUPPRIME..Etat=Actif; SUPPRIME..Visible=Vrai
+sinon
+    MODIFIER..Etat=Grisé; MODIFIER..Visible=Vrai
+    SUPPRIME..Etat=Grisé; SUPPRIME..Visible=Vrai
+fin
+
+
+
+
+   Initialisation de Table_BENEF
+HDésactiveFiltre("BENEF")
+Wcondition   est une chaîne
+Wcodprof est un entier
+si PROFES<>1 alors
+    Wcodprof = Val(ExtraitChaîne(PROFES[PROFES],2))
+    Wcondition    = ""
+    Wcondition    = "CODPROF="+Wcodprof
+    si CleParcours="RAIS" et SansEspace(RAISRECH)<>"" alors
+         Wcondition="rais]='"+Remplace(RAISRECH,"'","\'")+"'"
+         Wcondition+=" et CODPROF="+Wcodprof
+    fin
+    si CleParcours="ADR4A" et SansEspace(CPRECH)<>"" alors
+         Wcondition="adr4a='"+Remplace(CPRECH,"'","\'")+"'"
+         Wcondition+=" et CODPROF="+Wcodprof
+
+
+
+
+17/11/2026                                                               eddas2                                                               43
+Partie 1 › Fenêtre WINDEV › BENEF_FEN › Code des champs
+
+
+    fin
+    si CleParcours="ADR4B" et SansEspace(BDISRECH)<>"" alors
+        Wcondition="adr4b]='"+Remplace(BDISRECH,"'","\'")+"'"
+        Wcondition+=" et CODPROF="+Wcodprof
+    fin
+    si HFiltre("BENEF",CleParcours,Caract(0),Caract(255),Wcondition)="" alors
+        Beep
+        Info("Pas de sélection sur ce critère profession")
+        PROFES=1
+    fin
+    XTB("BENEF",CleParcours,Valrech,"premier")
+sinon
+    XTB("BENEF",CleParcours,Valrech,"recherche")
+fin
+
+
+
+
+   Fin d'initialisation de Table_BENEF
+si Table_BENEF..Vide alors
+    MODIFIER..Etat=Grisé; MODIFIER..Visible=Vrai
+    si Gcas<>2 alors SUPPRIME..Etat=Grisé; SUPPRIME..Visible=Vrai
+sinon
+    MODIFIER..Etat=Actif; MODIFIER..Visible=Vrai
+    si Gcas<>2 alors SUPPRIME..Etat=Actif; SUPPRIME..Visible=Vrai
+fin
+
+
+   Lecture premier enregistrement de Table_BENEF
+HDésactiveFiltre("BENEF")
+Wcondition   est une chaîne
+Wcodprof est un entier
+si PROFES<>1 alors
+    Wcodprof = Val(ExtraitChaîne(PROFES[PROFES],2))
+    Wcondition    = ""
+    Wcondition    = "CODPROF="+Wcodprof
+    si CleParcours="RAIS" et SansEspace(RAISRECH)<>"" alors
+         Wcondition="rais]='"+Remplace(RAISRECH,"'","\'")+"'"
+         Wcondition+=" et CODPROF="+Wcodprof
+    fin
+    si CleParcours="ADR4A" et SansEspace(CPRECH)<>"" alors
+
+
+
+
+17/11/2026                                                               eddas2   44
+Partie 1 › Fenêtre WINDEV › BENEF_FEN › Code des champs
+
+
+             Wcondition="adr4a='"+Remplace(CPRECH,"'","\'")+"'"
+             Wcondition+=" et CODPROF="+Wcodprof
+    fin
+    si CleParcours="ADR4B" et SansEspace(BDISRECH)<>"" alors
+        Wcondition="adr4b]='"+Remplace(BDISRECH,"'","\'")+"'"
+        Wcondition+=" et CODPROF="+Wcodprof
+    fin
+    si HFiltre("BENEF",CleParcours,Caract(0),Caract(255),Wcondition)="" alors
+        Beep
+        Info("Pas de sélection sur ce critère profession")
+        PROFES=1
+    fin
+    XTB("BENEF",CleParcours,Valrech,"premier")
+sinon
+    XTB("BENEF",CleParcours,Valrech,"recherche")
+fin
+
+
+   Lecture enregistrement précédent de Table_BENEF
+XTB("BENEF",CleParcours,0,"precedent")
+
+
+   Lecture enregistrement suivant de Table_BENEF
+XTB("BENEF",CleParcours,0,"suivant")
+
+
+   Lecture dernier enregistrement de Table_BENEF
+XTB("BENEF",CleParcours,0,"dernier")
+
+
+
+
+17/11/2026                                                               eddas2   45
+
