@@ -6,7 +6,7 @@ model: opus
 effort: medium
 disable-model-invocation: true
 metadata:
-  version: 3.0.0
+  version: 3.1.0
 ---
 
 # Implémenter un lot
@@ -49,7 +49,7 @@ La **frontière** : specs du périmètre qui ont encore des tickets à traiter, 
    - chaque ticket à ✅ (fait, diagnostic) ou ❓ (bloqué, question en dessous) dans `etat.md` ;
    - remarques → sous le ticket dans `etat.md` ;
    - écart avec la remontée → remarque d'implémentation sous l'entrée du ticket dans `boilerplate.md` ;
-   - écart avec la recette → ajuste les parcours du ticket dans `recette.md` pour qu'ils décrivent ce qui est livré, et note-le en remarque dans `etat.md` ;
+   - écart avec la recette → ajuste les parcours du ticket dans `recette.md` pour qu'ils décrivent ce qui est livré, et note-le en remarque dans `etat.md`. Un parcours qui demande un écran pas encore livré passe sous le ticket qui livre cet écran ; à sa place, le ticket reçoit un parcours sans interface au format de `lot.md` (SQL, API ou commande, tiré du code livré) ;
    - tests rouges hors spec → section « Tests rouges hors spec » d'`etat.md` : ajoute les nouveaux à ⬜ avec la spec qui les a vus, passe à ✅ ceux qui sont repassés verts.
 4. Quand tous les tickets d'une spec sont fermés, ferme la spec.
 5. Recalcule la frontière et relance.
@@ -89,10 +89,27 @@ Consommation (avec `--observe`) : <total éq.>, surtout <étape la plus coûteus
 ### 🧪 À tester ([recette.md](<lien>))
 **#<n> <titre du ticket>**
 - [ ] <nom court du parcours> : <action> → <attendu>
+- [ ] <nom court du parcours> (sans interface, <SQL | API | commande>) → <attendu>
+  ```
+  <requête, appel curl ou commande>
+  ```
+
+### 📋 Specs réalisées
+| Spec | Tickets |
+|---|---|
+| #<spec> | #<n>, #<n> |
 
 ### ✅ Livré
+**#<spec> <titre de la spec>**
 - [x] #<n> <titre> (<commit>)
   - <remarque utile à l'utilisateur, une ligne>
+  - Fichiers :
+    - [<chemin>](<chemin>) : <pourquoi ce fichier, ce qu'on doit y trouver>
+
+**Revue**
+- [x] Revue (<commit>)
+  - Fichiers :
+    - [<chemin>](<chemin>) : <point de revue corrigé>
 
 ### ❓ Bloqué
 - #<n> <titre> : <question>
@@ -104,4 +121,4 @@ Consommation (avec `--observe`) : <total éq.>, surtout <étape la plus coûteus
 - #<n> <notion> : <remarque d'implémentation ajoutée>
 ```
 
-« À trancher » rassemble les remarques qui attendent une décision de l'utilisateur (comportement à valider, écart avec la spec). Elles restent aussi sous leur ticket dans `etat.md`. Les autres remarques vont sous « Livré ». « Tests rouges hors spec » liste ceux encore à ⬜ dans `etat.md`.
+« À trancher » rassemble les remarques qui attendent une décision de l'utilisateur (comportement à valider, écart avec la spec). Elles restent aussi sous leur ticket dans `etat.md`. Les autres remarques vont sous « Livré ». « À tester » ne propose que des parcours jouables à la fin de ce lancement : aucun parcours sur un écran pas encore livré. Un parcours sans interface y garde son mode opératoire en bloc de code, prêt à copier. « Specs réalisées » est une table : une ligne par spec traitée par ce lancement, avec les seuls numéros de ses tickets faits, sans titre ni explication. « Livré » range les tickets sous leur spec, dans l'ordre de « Specs réalisées ». Les fichiers de « Livré » viennent des comptes rendus des sous-agents : reprends-les tous, dans leur ordre et avec leur pourquoi, chacun en lien markdown dont la cible est le chemin depuis la racine du dépôt (cliquable depuis le checkout de l'utilisateur, où le lot vient d'être fusionné). Si un compte rendu n'en donne pas, complète par `git show --stat --format= <sha>` et écris le pourquoi à partir du diff. « Tests rouges hors spec » liste ceux encore à ⬜ dans `etat.md`.

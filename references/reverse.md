@@ -1,6 +1,11 @@
+---
+metadata:
+  version: 1.1.0
+---
+
 # Fichiers du reverse
 
-Référence commune à l'orchestrateur `reverse-windev` et à ses trois sous-agents (`reverse-analyste`, `reverse-cartographe`, `reverse-redacteur`). Le **reverse** transforme les exports de l'application WinDev `eddas2`, déposés dans `docs/reverse/`, en documentation puis en lots de features que `frame-lot --reverse` découpe en specs.
+Référence commune à l'orchestrateur `reverse-windev` et à ses trois sous-agents (`reverse-analyste`, `reverse-cartographe`, `reverse-redacteur`). Le **reverse** transforme les exports d'une application WinDev, déposés dans `docs/reverse/`, en documentation puis en lots de features que `frame-lot --reverse` découpe en specs.
 
 ## Principe : description fidèle
 
@@ -38,7 +43,7 @@ docs/reverse/<catégorie>/<NOM>/
 
 Un objet n'a que les sources que l'utilisateur a pu exporter : toutes ne sont pas toujours là.
 
-**Données réelles.** `donnees.xlsx` contient des données de production (noms, SIRET, adresses). On s'en sert pour confirmer une valeur de code, une distribution ou un format. Une fiche n'en recopie jamais une ligne nominative : seulement des codes, des comptes et des formats (« `TYPHON` vaut 1 ou 2 sur les 560 lignes »).
+**Données réelles.** `donnees.xlsx` contient des données de production (noms, SIRET, adresses). On s'en sert pour confirmer une valeur de code, une distribution ou un format. Une fiche n'en recopie jamais une ligne nominative : seulement des codes, des comptes et des formats (« `TYPCLI` vaut 1 ou 2 sur les 560 lignes »).
 
 Les classeurs se lisent avec `.claude/scripts/xlsx.sh <fichier> [rangées max]`. Un export PDF se lit par son texte `export-windev.txt`, par sections (voir `windev.md`).
 
@@ -58,20 +63,21 @@ Le suivi du reverse, écrit par l'orchestrateur seul. Deux exceptions : la secti
 Les remarques se rangent sous la ligne de l'objet, en sous-liste.
 
 ```markdown
-# État du reverse eddas2
+# État du reverse <application>
 
 Mis à jour le <AAAA-MM-JJ> · Phase : analyse | cartographie | découpage à valider | rédaction | terminé
+Point d'entrée : fenetres/<NOM>, procedures/code_projet | à déterminer
 
 ## Analyse — <fait>/<total>
 
 ### Schémas — <fait>/<total>
-- ✅ BENEF
-- ❓ HONOR — 2 questions
-- 🔄 PROFES
+- ✅ CLIENT
+- ❓ FACTURE — 2 questions
+- 🔄 FAMILLE
 - ⬜ DOSSIER
   - Remarque : sources modifiées après la fiche, à refaire
 - 🚫 ANCIENNE_TABLE — dossier disparu le <AAAA-MM-JJ>
-- ➖ procedures_2025 — doublon de classes/cMapi32
+- ➖ procedures_old — doublon de classes/cMessagerie
   - Décision : écarté, seul l'original est analysé — contenu identique octet pour octet
 
 ### Procédures — <fait>/<total>
@@ -82,9 +88,9 @@ Mis à jour le <AAAA-MM-JJ> · Phase : analyse | cartographie | découpage à va
 ## À exporter depuis WinDev
 
 Objets cités par une fiche mais absents de `docs/reverse/`, ou sources à réexporter.
-- ⬜ fenêtre SELCP2 — appelée par BENEF1 (`Ouvre`)
-- ⬜ fenêtre RECAPHON (« Tous les codes ») — `code-brut.md` vide
-- ✅ table PROFES — exportée depuis
+- ⬜ fenêtre SELCLIENT — appelée par CLIENT_FICHE (`Ouvre`)
+- ⬜ fenêtre RECAP_FACTURES (« Tous les codes ») — `code-brut.md` vide
+- ✅ table FAMILLE — exportée depuis
 
 ## Cartographie
 
@@ -93,7 +99,7 @@ Objets cités par une fiche mais absents de `docs/reverse/`, ou sources à réex
 
 ## Rédaction — <fait>/<total>
 
-- ⬜ feature-beneficiaires
+- ⬜ feature-clients
 - ✅ feature-referentiels → transmis à frame-lot le <AAAA-MM-JJ>
 
 ## Cadrage
@@ -101,23 +107,25 @@ Objets cités par une fiche mais absents de `docs/reverse/`, ou sources à réex
 - ✅ Cadré le <AAAA-MM-JJ> — <n>/<total> lots, voir `cadrage.md`
 ```
 
+`<application>` est le nom du projet WinDev. `Point d'entrée` liste les objets par où l'application démarre : la première fenêtre du projet, plus le code du projet s'il est exporté. Tous deux sont fixés par l'orchestrateur (`reverse-windev`, synchronisation) et lus par les autres : agents, `atteignable.sh`, `/cadrer-reverse`.
+
 `fait` compte les ✅ et les ❓. `total` ne compte ni les 🚫 ni les ➖. Un ➖ n'est jamais relancé par la synchronisation : seul `analyse <catégorie>/<NOM>` le reprend.
 
 ## `docs/reverse/resultat/conventions.md`
 
-Ce que le reverse a appris sur **ce** projet et qui sert à tous les analystes : procédures maison (`XTB`), conventions de paramètres (`Gmod` 1/2), variables globales, préfixes. Écrit par l'orchestrateur seul, à partir des comptes rendus.
+Ce que le reverse a appris sur **ce** projet et qui sert à tous les analystes : procédures maison (une surcouche d'accès aux fichiers), conventions de paramètres (`Gmod` 1/2), variables globales, préfixes. Écrit par l'orchestrateur seul, à partir des comptes rendus.
 
 Il est rangé par thème, parce que chaque analyste paie à chaque requête ce qu'il en a lu :
 
 - `conventions.md` : le **sommaire**, lu par chaque analyste. Un tableau `Thème | Fichier | Contenu`, puis les alias de fichiers, utiles partout. Il reste sous ~2k caractères ;
-- `conventions/<thème>.md` : les conventions d'un thème (`donnees`, `ecrans`, `session`, `edi`, `papier-echange` sur eddas2). L'analyste ne lit que ceux de son objet.
+- `conventions/<thème>.md` : les conventions d'un thème (par exemple `donnees`, `ecrans`, `session`, `echanges`, `impression` : les thèmes naissent des conventions du projet). L'analyste ne lit que ceux de son objet.
 
 Au démarrage d'un projet, `conventions.md` n'a que son titre : les conventions y vont directement. Dès qu'il dépasse ~10k caractères, l'orchestrateur le scinde en thèmes, sans réécrire une ligne. Un thème qui dépasse ~12k se scinde à son tour.
 
 Une convention tient en **une ligne courte**, dense, avec les objets où elle a été vue. Le détail propre à un objet reste dans sa fiche, la convention y renvoie :
 
 ```markdown
-- `Gmod` : 1 = création, 2 = modification, paramètre d'entrée des fenêtres de fiche (vu dans BENEF1, ETABL1)
+- `Gmod` : 1 = création, 2 = modification, paramètre d'entrée des fenêtres de fiche (vu dans CLIENT_FICHE, ARTICLE_FICHE)
 ```
 
 `.claude/skills/reverse-windev/windev.md` porte ce qui vaut pour tout projet WinDev. `conventions.md` et ses thèmes portent ce qui est propre au projet.
@@ -138,12 +146,12 @@ Repères de fiabilité, partout : **[certain]** = lu dans le code ou l'export, *
 
 Une application maintenue longtemps garde des reliques : objets que plus rien n'ouvre, branches qu'aucune condition n'atteint, appels mis en commentaire, valeurs calculées que rien ne lit. Le reverse les **décrit** comme le reste (principe de description fidèle) et les **signale**, pour que `frame-lot` n'ait pas à les reproduire sans que ce soit une décision de conception.
 
-Dans une fiche, une ligne `Code mort :` sous l'élément concerné (section `Rôle` pour l'objet entier, règle, bloc ou bouton sinon), avec sa preuve : `Code mort : aucun Ouvre(EDI_PART_LISTE_RETOUR) actif, le seul appel (EDI_SUIVI_DAS_API1) est commenté`. **[certain]** quand la preuve est dans le code (appel commenté, condition toujours fausse, retour jamais lu), **[déduit]** sinon. Ne compte pas comme mort :
+Dans une fiche, une ligne `Code mort :` sous l'élément concerné (section `Rôle` pour l'objet entier, règle, bloc ou bouton sinon), avec sa preuve : `Code mort : aucun Ouvre(IMPORT_ANCIEN) actif, le seul appel (IMPORT_FICHE) est commenté`. **[certain]** quand la preuve est dans le code (appel commenté, condition toujours fausse, retour jamais lu), **[déduit]** sinon. Ne compte pas comme mort :
 
-- ce qui n'est atteint que par un nom construit (`Ouvre("EDIDAS_"+TANNEE)`, `ÉvalueExpression("DAS2_T_"+…)`) : c'est vivant, à vérifier ;
+- ce qui n'est atteint que par un nom construit (`Ouvre("SAISIE_"+gnAnnee)`, `ÉvalueExpression("CALCUL_"+…)`) : c'est vivant, à vérifier ;
 - un appelant **absent** du reverse : l'objet peut être vivant par lui.
 
-L'atteignabilité de toute l'application se calcule à la cartographie par `.claude/skills/reverse-windev/atteignable.sh`, depuis le point d'entrée (`MENUGEN`, plus le code du projet s'il est exporté).
+L'atteignabilité de toute l'application se calcule à la cartographie par `.claude/skills/reverse-windev/atteignable.sh`, depuis le point d'entrée d'`etat.md`.
 
 ## Compte rendu d'un analyste
 
@@ -176,7 +184,7 @@ docs/reverse/resultat/
 └── cadrage.md         ← décisions transverses de l'intégration (`/cadrer-reverse`, après la rédaction)
 ```
 
-Une **fonctionnalité** est ce qu'un utilisateur fait avec l'application (« gérer les bénéficiaires », « générer la déclaration EDI DAS2 »), pas un objet WinDev : elle regroupe en général plusieurs fenêtres, procédures et tables. Chaque objet ✅ ou ❓ appartient à au moins une fonctionnalité, ou figure dans la section « Hors périmètre » de `decoupage.md`, avec sa raison (outil technique, fonctionnalité obsolète…).
+Une **fonctionnalité** est ce qu'un utilisateur fait avec l'application (« gérer les clients », « générer le fichier de facturation »), pas un objet WinDev : elle regroupe en général plusieurs fenêtres, procédures et tables. Chaque objet ✅ ou ❓ appartient à au moins une fonctionnalité, ou figure dans la section « Hors périmètre » de `decoupage.md`, avec sa raison (outil technique, fonctionnalité obsolète…).
 
 ### `decoupage.md`
 
@@ -186,14 +194,14 @@ Une **fonctionnalité** est ce qu'un utilisateur fait avec l'application (« gé
 ## Ordre des lots
 
 1. `feature-referentiels` — aucune dépendance
-2. `feature-beneficiaires` — après feature-referentiels
+2. `feature-clients` — après feature-referentiels
 
 ## feature-<nom> : <titre>
 
 <deux phrases : ce que fait l'utilisateur>
 
-- Objets : fenêtre [BENEF_FEN](../fenetres/BENEF_FEN/fiche.md), fenêtre [BENEF1](…), table [BENEF](…)
-- Dépend de : feature-referentiels (PROFES, INSEE, CODEVOIE)
+- Objets : fenêtre [CLIENT_LISTE](../fenetres/CLIENT_LISTE/fiche.md), fenêtre [CLIENT_FICHE](…), table [CLIENT](…)
+- Dépend de : feature-referentiels (FAMILLE, PAYS, CODEPOSTAL)
 - Candidats à écarter : <élément obsolète et raison>
 
 ## Hors périmètre
@@ -202,7 +210,7 @@ Une **fonctionnalité** est ce qu'un utilisateur fait avec l'application (« gé
 
 ## Code mort
 
-- fenêtre [EDI_PART_LISTE_RETOUR](…) — non atteinte : son seul appel (EDI_SUIVI_DAS_API1) est commenté
+- fenêtre [IMPORT_ANCIEN](…) — non atteinte : son seul appel (IMPORT_FICHE) est commenté
 ```
 
 « Code mort » liste les objets non atteints depuis le point d'entrée (`atteignable.sh`), chacun avec sa preuve vérifiée. Ils ne forment aucun lot. L'utilisateur peut en repêcher un à la validation du découpage.
@@ -212,21 +220,21 @@ Une **fonctionnalité** est ce qu'un utilisateur fait avec l'application (« gé
 Un lot `feature` au sens de `.claude/references/lot.md` : des sections `## <Section>`, des points numérotés, chaque point se désignant par `<Section> <n>`. En plus, chaque point porte ses sources, pour que `frame-lot --reverse` relise la fiche au lieu de deviner :
 
 ```markdown
-# Gestion des bénéficiaires
+# Gestion des clients
 
-Label proposé : `feature-beneficiaires` · Issu du reverse eddas2 · Dépend de : feature-referentiels
+Label proposé : `feature-clients` · Issu du reverse <application> · Dépend de : feature-referentiels
 
 <le rôle de la fonctionnalité, en quelques phrases, pour l'utilisateur>
 
-## Bénéficiaire
+## Client
 
-1. Créer et modifier un bénéficiaire, personne physique ou morale. Le prénom et la date de naissance ne concernent que les personnes physiques.
-   Sources : [BENEF1 §3, §4](../../fenetres/BENEF1/fiche.md), [table BENEF](../../schemas/BENEF/fiche.md)
-2. Le SIRET est obligatoire pour une personne morale établie en France (code postal hors `99`), et fait 14 caractères quand il est saisi. Seule sa longueur est contrôlée.
-   Sources : [BENEF1 RG-05, RG-06](../../fenetres/BENEF1/fiche.md)
+1. Créer et modifier un client, particulier ou société. Le prénom et la date de naissance ne concernent que les particuliers.
+   Sources : [CLIENT_FICHE §3, §4](../../fenetres/CLIENT_FICHE/fiche.md), [table CLIENT](../../schemas/CLIENT/fiche.md)
+2. Le SIRET est obligatoire pour une société établie en France (code postal hors `99`), et fait 14 caractères quand il est saisi. Seule sa longueur est contrôlée.
+   Sources : [CLIENT_FICHE RG-05, RG-06](../../fenetres/CLIENT_FICHE/fiche.md)
    Anomalie : ni chiffres seuls ni clé de Luhn contrôlés (A-05).
-3. **[déduit]** Le type d'honoraires usuel préremplit la saisie des montants.
-   Sources : [BENEF1 §9 Q3](../../fenetres/BENEF1/fiche.md)
+3. **[déduit]** Le mode de règlement habituel préremplit la saisie des factures.
+   Sources : [CLIENT_FICHE §9 Q3](../../fenetres/CLIENT_FICHE/fiche.md)
    À trancher : à confirmer dans l'application d'origine.
 
 ## Candidats à écarter
@@ -244,12 +252,12 @@ Un point décrit un **comportement métier** (ce que fait l'utilisateur, ce que 
 Les décisions transverses de l'intégration, écrites par `/cadrer-reverse` seul et lues par `frame-lot --reverse`. Une section par notion retenue : une **notion partagée** par plusieurs lots, ou un **motif** WinDev (catalogue `.claude/references/correspondances-windev.md`). Une décision qui ne touche qu'un lot n'y figure pas : elle se prend dans `frame-lot`.
 
 ```markdown
-# Cadrage de l'intégration eddas2
+# Cadrage de l'intégration <application>
 
 Mis à jour le <AAAA-MM-JJ> · Lots cadrés : feature-referentiels, feature-dossiers, …
 
 ## <Notion>
-Lots : feature-dossiers (Données 3), feature-beneficiaires (Bénéficiaire 4)
+Lots : feature-dossiers (Données 3), feature-clients (Client 4)
 Décision : <ce que devient le comportement dans le boilerplate>
 Portée : application | catalogue (entrée « <motif> ») | exception au catalogue (entrée « <motif> »)
 ADR : [ADR-0001](../../adr/0001-<slug>.md)

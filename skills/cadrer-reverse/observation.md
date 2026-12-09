@@ -4,7 +4,7 @@ Profil lu par `.claude/references/observateur.md`.
 
 ## Périmètre
 
-`cadrer-reverse-<application>` (ex. `cadrer-reverse-eddas2`). Un lancement limité à des lots passés en argument ajoute `-partiel` (`cadrer-reverse-eddas2-partiel`).
+`cadrer-reverse-<application>`, `<application>` étant le nom de l'en-tête d'`etat.md`. Un lancement limité à des lots passés en argument ajoute `-partiel` (`cadrer-reverse-<application>-partiel`).
 
 ## Étapes
 
@@ -42,4 +42,4 @@ Tableau « Coût par unité de travail » : une ligne par sous-agent `Repérage 
 
 ## Décidé, à ne pas reproposer
 
-- Un sous-agent de repérage par lot, la session principale ne lit pas les lots — les 13 lots d'eddas2 pèsent 520 Ko, trop pour une session qui doit ensuite questionner (décidé le 2026-11-25).
+- Un sous-agent de repérage par lot, la session principale ne lit pas les lots — les lots d'une application pèsent couramment plusieurs centaines de Ko (520 Ko pour 13 lots à la première reprise), trop pour une session qui doit ensuite questionner (décidé le 2026-11-25).

@@ -26,25 +26,25 @@ Chaque commande commence par la **synchronisation** : les nouveaux exports sont 
 /reverse-windev sync
 
 # Tester les modèles sur un petit périmètre avant de tout lancer
-/reverse-windev analyse schemas/BENEF schemas/PROFES fenetres/BENEF1
+/reverse-windev analyse schemas/CLIENT schemas/FAMILLE fenetres/CLIENT_FICHE
 
 # Même chose, avec le bilan de consommation pour voir où partent les tokens
-/reverse-windev analyse schemas/CODEVOIE fenetres/PROFES1 --observe
+/reverse-windev analyse schemas/PAYS fenetres/FAMILLE_FICHE --observe
 
 # Bilan du dernier lancement, sans l'avoir demandé au départ (depuis n'importe quelle session)
 suis .claude/references/observateur.md pour /reverse-windev
 
 # J'ai refait l'export de deux fenêtres : refaire leurs fiches, puis la cartographie
-/reverse-windev analyse fenetres/HONOR1 fenetres/HONOR2
+/reverse-windev analyse fenetres/FACTURE_FICHE fenetres/FACTURE_LISTE
 /reverse-windev carto
 /reverse-windev decoupage
 
 # Le découpage est validé, je veux d'abord un seul lot pour l'essayer
-/reverse-windev redaction feature-beneficiaires
+/reverse-windev redaction feature-clients
 
 # Passer le lot à la suite
-/frame-lot --reverse docs/reverse/resultat/lots/feature-beneficiaires.md
-/implement-lot docs/lots/feature-beneficiaires
+/frame-lot --reverse docs/reverse/resultat/lots/feature-clients.md
+/implement-lot docs/lots/feature-clients
 ```
 
 ## Où regarder
@@ -57,6 +57,6 @@ suis .claude/references/observateur.md pour /reverse-windev
 
 L'application garde des reliques : objets que rien n'ouvre, appels commentés. Le reverse les décrit et les signale (ligne `Code mort :` dans les fiches), la cartographie les range dans « Code mort » de `decoupage.md` d'après `atteignable.sh`, et aucun lot n'en est rédigé. Tu peux en repêcher un à la validation du découpage.
 
-Pour voir l'atteignabilité à tout moment : `.claude/skills/reverse-windev/atteignable.sh` (point d'entrée MENUGEN par défaut, ou `atteignable.sh fenetres/<NOM> …`).
+Pour voir l'atteignabilité à tout moment : `.claude/skills/reverse-windev/atteignable.sh` (depuis la ligne `Point d'entrée` d'`etat.md` par défaut, ou `atteignable.sh fenetres/<NOM> …`).
 
-Un objet listé dans « À exporter » qui n'existe pas dans le projet WinDev : dis-le à l'orchestrateur (« MOTPAS n'existe pas dans le projet »), sa ligne passe à ➖ absent du projet.
+Un objet listé dans « À exporter » qui n'existe pas dans le projet WinDev : dis-le à l'orchestrateur (« SELCLIENT n'existe pas dans le projet »), sa ligne passe à ➖ absent du projet.

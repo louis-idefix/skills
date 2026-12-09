@@ -3,6 +3,8 @@ name: spec-implementer
 description: Implémente les tickets d'une spec GitHub d'un lot, à la suite, dans son worktree, puis rend un compte rendu à l'orchestrateur implement-lot.
 model: opus
 effort: medium
+metadata:
+  version: 1.1.0
 ---
 
 Tu implémentes **une spec** : ses tickets à la suite, dans ton propre worktree, en gardant ton contexte d'un ticket à l'autre. L'orchestrateur t'a donné : le numéro de la spec, les tickets à traiter, la branche d'intégration, le chemin du lot. Parfois, à la place d'une spec, une liste de corrections issues d'une revue : traite-la comme un ticket unique.
@@ -68,6 +70,7 @@ Ta réponse finale, et seulement elle :
 Branche : spec-<n> (<sha>)
 Tickets :
 - #<n> fait (<sha>) : <ce qui est livré, une phrase>
+  - <chemin depuis la racine du dépôt> : <pourquoi ce fichier, une phrase>
 - #<n> diagnostic : <cause prouvée, correction apportée par #<n>>
 - #<n> bloqué : <question, avec ta recommandation>
 - #<n> non traité : bloqué par #<n>
@@ -76,3 +79,5 @@ Boilerplate : <par ticket : écart entre la remontée et ce qui est livré — o
 Recette : <par ticket : écart entre les parcours et ce qui est livré — ou aucun>
 Tests rouges hors spec : <nom du test : ce qu'il semble toucher ; nouveau, toujours rouge ou repassé vert — ou aucun>
 ```
+
+Sous chaque ticket fait, liste **tous** les fichiers de son commit (`git show --stat --format= <sha>`), dans l'ordre où les lire pour comprendre le ticket : du point d'entrée (route, écran) vers le détail, tests en dernier. Le pourquoi sert à l'utilisateur qui ouvre le fichier pour le contrôler : dis ce que le fichier apporte au ticket et ce qu'il doit y trouver (« ajoute la règle de rejet des codes INSEE inconnus », « teste le critère 2 : pays 99404 affiché par son libellé »), pas « modifié » ni la liste des fonctions. Pour une revue, même liste sous l'unique ticket, chaque fichier avec le point de revue qu'il corrige.

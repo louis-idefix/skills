@@ -1,3 +1,8 @@
+---
+metadata:
+  version: 1.1.0
+---
+
 # Fichiers d'un lot
 
 Référence commune à `frame-lot` (qui crée le lot) et `implement-lot` (qui l'implémente). Un **lot** est un fichier de points numérotés écrit par l'utilisateur, rangés par section (`## Folder`, `## Calcul`…) ; chaque point se désigne par `<Section> <n>`. Deux types :
@@ -78,6 +83,14 @@ Points : <Section> <n>
 
 Un parcours décrit ce que fait l'utilisateur à l'écran, pas le code. Pas de parcours pour un ticket `Diagnostic : …` : celui du ticket de correction rejoue le symptôme. Un ticket sans effet visible reçoit un parcours de non-régression.
 
+**Pas d'écran qui n'existe pas encore.** Un parcours à l'écran ne se rédige que si l'écran existe déjà ou est livré par ce ticket ou par un ticket qui le bloque. Si l'écran arrive avec un ticket ultérieur, le parcours à l'écran va sous ce ticket-là, et le ticket courant se recette **sans interface**, par un mode opératoire que l'utilisateur rejoue tel quel :
+
+- **SQL** : la requête complète, lancée par `docker exec -it ac_<PROJECT_NAME>_database psql -U postgres -d ac-<PROJECT_NAME> -c "<requête>"` (noms tirés du `.env` de la racine) ;
+- **API** : méthode, URL complète sur `localhost:<BACKEND_PORT>`, en-tête d'authentification et comment obtenir le jeton, paramètres de route, query et corps, par exemple sous forme de commande `curl` ;
+- **commande** : script ou commande npm à lancer, avec ses arguments.
+
+L'`Attendu` donne alors le résultat exact à constater : lignes et colonnes rendues, code HTTP et champs du JSON, sortie de la commande.
+
 ```markdown
 # Recette du lot <label>
 
@@ -91,6 +104,14 @@ Label : `<label>` · Généré le <AAAA-MM-JJ>
 Prérequis : <rôle connecté>, <données de départ, ex. dossier du seed>
 - ⬜ <action>
 - ⬜ Attendu : <ce que l'utilisateur doit constater>
+
+**<nom court du parcours>** (sans interface : <écran> livré avec #<n>)
+Prérequis : <données de départ>
+- ⬜ <SQL | API | commande> :
+  ```
+  <requête, appel curl ou commande, prête à copier>
+  ```
+- ⬜ Attendu : <lignes, code HTTP et champs, ou sortie attendus>
 ```
 
 ## `boilerplate.md`

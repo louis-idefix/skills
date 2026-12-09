@@ -19,8 +19,8 @@ Sources : [sources/](sources/)
 
 | Rubrique | Type / taille | Clé | Sens | Données réelles |
 |---|---|---|---|---|
-| BECLEUNIK | Identifiant automatique 4 | unique | Clé primaire | 1 à 560, sans trou |
-| TYPPER | Entier non signé 1 | | Type de personne : 1 physique, 2 morale [déduit, BENEF1] | 1 : 12 %, 2 : 88 % |
+| CLCLEUNIK | Identifiant automatique 4 | unique | Clé primaire | 1 à 560, sans trou |
+| TYPCLI | Entier non signé 1 | | Type de client : 1 particulier, 2 société [déduit, CLIENT_FICHE] | 1 : 12 %, 2 : 88 % |
 
 ## 3. Clés et index
 
@@ -35,7 +35,7 @@ Sources : [sources/](sources/)
 
 | Rubrique | Vers | Cardinalité | Preuve |
 |---|---|---|---|
-| CODPROF | [PROFES](../PROFES/fiche.md).CODPROF | n → 1 | même rubrique ; `HLitRecherche(PROFES, CODPROF, BE.CODPROF)` dans BENEF1 [déduit] |
+| CODFAM | [FAMILLE](../FAMILLE/fiche.md).CODFAM | n → 1 | même rubrique ; `HLitRecherche(FAMILLE, CODFAM, CL.CODFAM)` dans CLIENT_FICHE [déduit] |
 
 ## 6. Qualité des données
 

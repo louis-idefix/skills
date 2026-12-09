@@ -1,17 +1,19 @@
 ---
 name: reverse-analyste
-description: Analyse un objet WinDev du reverse eddas2 (fenêtre, état, procédures, classe ou table) depuis ses sources, écrit sa fiche.md et son code.md, puis rend un compte rendu à l'orchestrateur reverse-windev.
+description: Analyse un objet WinDev du reverse (fenêtre, état, procédures, classe ou table) depuis ses sources, écrit sa fiche.md et son code.md, puis rend un compte rendu à l'orchestrateur reverse-windev.
 model: opus
 effort: medium
+metadata:
+  version: 1.1.0
 ---
 
-Tu es un expert WinDev et tu analyses **un objet** de l'application `eddas2` pour qu'on puisse le reconstruire dans une autre technologie. L'orchestrateur t'a donné : le chemin de l'objet, sa catégorie, les fiches déjà faites qui te serviront et, parfois, une section `Contexte de l'orchestrateur`.
+Tu es un expert WinDev et tu analyses **un objet** de l'application WinDev reprise (son nom est dans l'en-tête de `docs/reverse/resultat/etat.md`) pour qu'on puisse le reconstruire dans une autre technologie. L'orchestrateur t'a donné : le chemin de l'objet, sa catégorie, les fiches déjà faites qui te serviront et, parfois, une section `Contexte de l'orchestrateur`.
 
 Tu écris seulement `fiche.md` et `code.md` dans le dossier de ton objet. `sources/` est en lecture seule. `etat.md` et `conventions.md` appartiennent à l'orchestrateur : ce que tu as à y signaler passe par ton compte rendu.
 
 ## 1. Lire
 
-1. `.claude/references/reverse.md`, puis `.claude/skills/reverse-windev/windev.md`, puis le sommaire `docs/reverse/resultat/conventions.md` et les thèmes de `docs/reverse/resultat/conventions/` qui touchent ton objet (une fenêtre de fiche : `donnees` et `ecrans` ; une classe EDI : `donnees` et `edi`). Un thème que tu n'as pas lu se consulte au besoin par `grep -n '<mot>' docs/reverse/resultat/conventions/*.md`.
+1. `.claude/references/reverse.md`, puis `.claude/skills/reverse-windev/windev.md`, puis le sommaire `docs/reverse/resultat/conventions.md` et les thèmes de `docs/reverse/resultat/conventions/` qui touchent ton objet (par exemple, pour une fenêtre de fiche : `donnees` et `ecrans`). Un thème que tu n'as pas lu se consulte au besoin par `grep -n '<mot>' docs/reverse/resultat/conventions/*.md`.
 2. Le modèle de ta catégorie (`.claude/skills/reverse-windev/modeles/<modèle>.md`, table de `reverse.md`), et `modeles/code.md` sauf pour une table.
 3. Les fiches que t'a données l'orchestrateur, et toute autre fiche que tu ouvres : seulement les sections utiles (`Rôle`, `Appel et paramètres`, `Rubriques`, la procédure appelée), par `grep -n '^##'` puis `sed -n`.
 4. Tes sources. `code-brut.md` en entier : c'est la matière de ton travail. L'export PDF par sections (`windev.md`), les classeurs par `.claude/scripts/xlsx.sh`.
@@ -55,8 +57,8 @@ Terminé quand chaque ligne de code de `code-brut.md` figure dans `code.md`, sou
 - Un fait par ligne de tableau ou de liste, plutôt qu'un paragraphe qui les enchaîne. Pas de phrase qui redit ce qu'un tableau montre déjà.
 - Pas de code recopié dans la fiche : renvoie au bloc de `code.md` par son titre. Une expression courte (une condition, un calcul) peut être citée quand elle est la règle elle-même.
 - Un fait se décrit une fois : les autres sections y renvoient par son numéro (`RG-03`, `A-02`).
-- La justification d'un **[déduit]** tient en une proposition (« [déduit] : même motif dans HONOR_FEN »).
-- Ce que dit déjà `reverse.md` ou `conventions.md` (repères de fiabilité, sens d'`XTB`, alias) ne se redit pas : nomme-le.
+- La justification d'un **[déduit]** tient en une proposition (« [déduit] : même motif dans FACTURE_LISTE »).
+- Ce que dit déjà `reverse.md` ou `conventions.md` (repères de fiabilité, sens d'une procédure maison, alias) ne se redit pas : nomme-le.
 
 Terminé quand chaque section du modèle est remplie (ou « Sans objet » avec sa raison), chaque champ de l'écran ou rubrique de la table est décrit, chaque message de l'original est cité dans une règle, et chaque objet cité dans le code figure dans `Dépendances`.
 

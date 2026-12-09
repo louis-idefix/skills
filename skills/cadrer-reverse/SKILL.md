@@ -6,7 +6,7 @@ model: opus
 effort: high
 disable-model-invocation: true
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Cadrage de l'intégration
@@ -79,7 +79,7 @@ Terminé quand chaque notion retenue a sa section dans `cadrage.md`, décision e
 
 1. **ADR** : invoque le skill `mattpocock-skills:domain-modeling` pour le format et ses trois critères. Une décision qui les remplit tous (difficile à défaire, surprenante sans contexte, fruit d'un vrai compromis) devient une ADR, avec une ligne `Lots : <labels>`. Sa section de `cadrage.md` porte son lien.
 2. **Glossaire** : chaque terme tranché pendant la revue entre dans `GLOSSARY.md`, toujours au format de `domain-modeling`.
-3. **Catalogue** : chaque décision de portée `catalogue` y devient une entrée, au modèle donné en tête du fichier, sans le métier de l'application, dont le nom n'apparaît que dans `Vu dans`. Ajoute aussi sa remontée en fin de `docs/lots/boilerplate.md`, de type `correspondance` (`.claude/references/lot.md`) : le catalogue de référence vit dans `api_comtat_boilerplate`.
+3. **Catalogue** : chaque décision de portée `catalogue` y devient une entrée, au modèle donné en tête du fichier, sans le métier ni le nom de l'application. Ajoute aussi sa remontée en fin de `docs/lots/boilerplate.md`, de type `correspondance` (`.claude/references/lot.md`) : le catalogue de référence vit dans `api_comtat_boilerplate`.
 4. **Suivi** : dans `cadrage.md`, ajoute les lots du périmètre à la ligne `Lots cadrés`. Dans `docs/reverse/resultat/etat.md`, écris ou mets à jour la section « Cadrage » (`reverse.md`).
 
 Terminé quand chaque décision est à sa place, chaque entrée nouvelle du catalogue a sa remontée, et les lots du périmètre sont dans `Lots cadrés`.
@@ -91,7 +91,7 @@ Ne commite rien : l'utilisateur décide quand versionner.
 Avec `--observe`, lis `.claude/references/observateur.md` et suis-le pour `/cadrer-reverse`, dans ta session et non en sous-agent : tu sais déjà ce qui s'est passé à chaque étape. Tu y écris le bilan de consommation du lancement dans `.claude/reports/optimisation/`, sans le commiter. Sans `--observe`, passe directement au rapport.
 
 ```markdown
-## Cadrage eddas2
+## Cadrage <application>
 
 Lots cadrés : <n>/<total> · Notions : <n> tranchées, <n> acquises · ADR : <n> · Catalogue : <n> entrées ajoutées, <n> exceptions
 Consommation (avec `--observe`) : <total éq.>, surtout <étape ou lot le plus coûteux> · piste : <meilleure piste> ([bilan](<lien>))

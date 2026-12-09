@@ -1,3 +1,8 @@
+---
+metadata:
+  version: 1.0.1
+---
+
 # Observateur
 
 Méthode commune du **bilan de consommation** d'un lancement de skill, pour affiner le workflow d'une itération à l'autre. Lu par tout skill lancé avec `--observe`, à la fin de son cycle, ou à la main sur demande (« suis `.claude/references/observateur.md` pour `/<skill>` »). Le bilan est lu par l'utilisateur, qui décide des changements : tu ne modifies ni les skills, ni les agents, ni les docs, ni les scripts.
@@ -94,7 +99,7 @@ Pour qu'un skill accepte `--observe` :
 1. Ajoute `[--observe]` à son `argument-hint`, et une ligne à sa table d'arguments s'il en a une.
 2. À la fin de son cycle, juste avant son rapport, ce paragraphe : « Avec `--observe`, lis `.claude/references/observateur.md` et suis-le pour `/<skill>`, dans ta session et non en sous-agent : tu sais déjà ce qui s'est passé à chaque étape. Sans `--observe`, passe directement au rapport. »
 3. Dans son rapport, la ligne : `Consommation (avec --observe) : <total éq.>, surtout <étape la plus coûteuse> · piste : <meilleure piste> ([bilan](<lien>))`.
-4. Donne à chaque sous-agent une description de lancement stable, qui nomme son unité de travail (`Spec #76`, `Analyse table BENEF`) : c'est elle qui le désigne dans le tableau.
+4. Donne à chaque sous-agent une description de lancement stable, qui nomme son unité de travail (`Spec #76`, `Analyse table CLIENT`) : c'est elle qui le désigne dans le tableau.
 5. Écris son profil `observation.md`, au format ci-dessous.
 
 ## Format d'un profil

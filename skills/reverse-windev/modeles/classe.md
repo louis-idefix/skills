@@ -1,6 +1,6 @@
 # Modèle : fiche de classe
 
-Les classes portent souvent le cœur technique (ici : la génération EDI de la DAS2, l'envoi par messagerie). Documente les **formats produits** avec précision : un enregistrement EDI se décrit position par position, avec la source de chaque zone.
+Les classes portent souvent le cœur technique (génération d'un fichier d'échange, envoi par messagerie…). Documente les **formats produits** avec précision : un enregistrement à positions fixes se décrit position par position, avec la source de chaque zone.
 
 L'orchestrateur te donne les objets qui citent la classe ; ce que chacun en fait s'y trouve par `grep -n 'est un <Classe>'`, puis par l'appel de ses méthodes.
 

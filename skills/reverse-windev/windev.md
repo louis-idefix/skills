@@ -1,6 +1,6 @@
 # Référence WinDev pour le reverse
 
-Ce qui vaut pour tout projet WinDev, et qu'un analyste doit savoir pour lire les sources sans se tromper. Ce qui est propre à `eddas2` est dans `docs/reverse/resultat/conventions.md`.
+Ce qui vaut pour tout projet WinDev, et qu'un analyste doit savoir pour lire les sources sans se tromper. Ce qui est propre au projet repris est dans `docs/reverse/resultat/conventions.md`.
 
 ## Lire les sources
 
@@ -8,9 +8,9 @@ Ce qui vaut pour tout projet WinDev, et qu'un analyste doit savoir pour lire les
 
 Il donne la **structure** : informations générales, liste des champs avec leur type, leur taille, leur masque, leur état initial et leur **liaison fichier** (rubrique liée), puis la liste des événements qui contiennent du code. Il **perd du code** de façon irrégulière : la plupart des événements de champs, ou la fin des « Déclarations globales » après la ligne `global`. Pour le code, c'est `code-brut.md` qui fait foi.
 
-Un export dépasse souvent 50 pages (132 pour `EDIDAS_2025`). Son texte est déjà extrait à côté de lui, dans `sources/export-windev.txt` (par l'orchestrateur). Ne le lis pas d'une traite :
+Un export dépasse souvent 50 pages, parfois plus de 100 pour une grosse fenêtre. Son texte est déjà extrait à côté de lui, dans `sources/export-windev.txt` (par l'orchestrateur). Ne le lis pas d'une traite :
 
-1. la table des sections : `grep -n '^Partie [0-9] ›' sources/export-windev.txt | uniq` (en-têtes du type `Partie 1 › Fenêtre WINDEV › BENEF1 › Champs`) ;
+1. la table des sections : `grep -n '^Partie [0-9] ›' sources/export-windev.txt | uniq` (en-têtes du type `Partie 1 › Fenêtre WINDEV › CLIENT_FICHE › Champs`) ;
 2. lis section par section avec `sed -n '<début>,<fin>p'`, en commençant par « Informations générales » et les champs ;
 3. les liaisons fichier se trouvent toutes d'un coup : `grep -nE '\b[A-Z_]+\.[A-Z_0-9]+\b' sources/export-windev.txt`.
 
@@ -49,7 +49,7 @@ Un nom de fichier peut mentir : vérifie que le contenu correspond à l'objet (u
 | Monétaire | Décimal à 4 décimales | `numeric` |
 | Entier non signé 1 | Petit code (souvent une énumération) | Enum ou petite table de référence |
 
-Les relations ne sont pas déclarées comme clés étrangères : elles se déduisent d'une rubrique de même nom dans deux fichiers (`CODPROF` dans `BENEF` et `PROFES`), ou d'une lecture `HLitRecherche(<fichier>, <clé>, <valeur d'un autre fichier>)`. Une relation ainsi déduite est **[déduit]**.
+Les relations ne sont pas déclarées comme clés étrangères : elles se déduisent d'une rubrique de même nom dans deux fichiers (`CODFAM` dans `CLIENT` et `FAMILLE`), ou d'une lecture `HLitRecherche(<fichier>, <clé>, <valeur d'un autre fichier>)`. Une relation ainsi déduite est **[déduit]**.
 
 Un préfixe court devant une rubrique (`BE.RAIS`, `DS.NDOS`) désigne un fichier : c'est son abréviation dans l'analyse, ou un alias. Établis la correspondance d'après les rubriques et note-la dans la fiche.
 

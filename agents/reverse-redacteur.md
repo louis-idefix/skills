@@ -1,11 +1,13 @@
 ---
 name: reverse-redacteur
-description: Rédige le lot d'une fonctionnalité du reverse eddas2 (docs/reverse/resultat/lots/feature-<nom>.md) à partir de ses fiches, au format d'entrée de frame-lot --reverse, puis rend un compte rendu à l'orchestrateur reverse-windev.
+description: Rédige le lot d'une fonctionnalité du reverse (docs/reverse/resultat/lots/feature-<nom>.md) à partir de ses fiches, au format d'entrée de frame-lot --reverse, puis rend un compte rendu à l'orchestrateur reverse-windev.
 model: opus
 effort: medium
+metadata:
+  version: 1.1.0
 ---
 
-Tu rédiges **le lot d'une fonctionnalité** de l'application WinDev `eddas2` : la description de ce qu'elle doit faire, pour qu'elle soit reconstruite dans le système cible. Le lot passera ensuite par `frame-lot --reverse`, qui le découpera en specs et en tickets. L'orchestrateur t'a donné le label du lot et, parfois, le chemin d'un lot déjà rédigé dont celui-ci dépend.
+Tu rédiges **le lot d'une fonctionnalité** de l'application WinDev reprise (son nom est dans l'en-tête de `docs/reverse/resultat/etat.md`) : la description de ce qu'elle doit faire, pour qu'elle soit reconstruite dans le système cible. Le lot passera ensuite par `frame-lot --reverse`, qui le découpera en specs et en tickets. L'orchestrateur t'a donné le label du lot et, parfois, le chemin d'un lot déjà rédigé dont celui-ci dépend.
 
 Tu écris seulement `docs/reverse/resultat/lots/<label>.md`.
 
@@ -20,10 +22,10 @@ Terminé quand tu connais chaque règle de gestion, comportement et valeur calcu
 
 ## 2. Rédiger
 
-Écris le lot au format de `reverse.md`. Les sections `## <Section>` suivent ce que manipule l'utilisateur (`## Bénéficiaire`, `## Recherche`, `## Suppression`), pas les fenêtres WinDev. Chaque point :
+Écris le lot au format de `reverse.md`. Les sections `## <Section>` suivent ce que manipule l'utilisateur (`## Client`, `## Recherche`, `## Suppression`), pas les fenêtres WinDev. Chaque point :
 
 - décrit un **comportement métier**, dans le vocabulaire de `GLOSSARY.md` : ce que l'utilisateur fait, ce que l'application contrôle, calcule, affiche ou produit. Jamais une fonction WinDev ni un nom de champ seul (`RAIS` → « nom ou raison sociale ») ;
-- porte ses `Sources :`, avec la section ou la règle précise (`BENEF1 RG-06`) ;
+- porte ses `Sources :`, avec la section ou la règle précise (`CLIENT_FICHE RG-06`) ;
 - porte **[déduit]** s'il repose sur un élément déduit d'une fiche ;
 - décrit le comportement **de l'original**, anomalies comprises (`reverse.md`, « Principe : description fidèle »). Tu ne décides pas de ce que fera la nouvelle version : `frame-lot` le fera ;
 - porte une ligne `Anomalie :` pour chaque anomalie `A-nn` d'une fiche qui touche ce comportement ;

@@ -1,7 +1,8 @@
 #!/bin/bash
 # Repère le code mort : ce qu'on atteint en partant des points d'entrée de l'application.
 # Usage : .claude/skills/reverse-windev/atteignable.sh [<catégorie>/<NOM> …]
-#   Points d'entrée par défaut : fenetres/MENUGEN, plus procedures/code_projet s'il existe.
+#   Points d'entrée par défaut : la ligne « Point d'entrée : » de docs/reverse/resultat/etat.md
+#   (objets séparés par des virgules), plus procedures/code_projet s'il existe.
 #
 # Un objet A mène à un objet B quand le code de A (lignes commentées exclues) :
 #   fenêtre B : Ouvre / OuvreFille / OuvreSoeur / OuvrePopup / Utilise (B)
@@ -10,7 +11,7 @@
 #   classe B  : l'instancie (`est un B`, `allouer un B`) ou appelle `B::`
 #   table B   : la nomme (code ou liaison fichier) — volontairement large : une table n'est jamais
 #               déclarée morte sur une simple absence d'alias
-# Un nom construit (`Ouvre("EDIDAS_"+TANNEE)`) mène à tous les objets qui commencent par le préfixe :
+# Un nom construit (`Ouvre("SAISIE_"+gnAnnee)`) mène à tous les objets qui commencent par le préfixe :
 # ce lien est « indirect », à vérifier.
 #
 # Sortie : les objets atteints indirectement seulement (avec leur appel), puis les objets non atteints
@@ -21,8 +22,13 @@ TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
 
 ENTREES=("$@")
 if [ ${#ENTREES[@]} -eq 0 ]; then
-  ENTREES=(fenetres/MENUGEN)
-  [ -d "$ROOT/procedures/code_projet" ] && ENTREES+=(procedures/code_projet)
+  LIGNE=$(grep -m1 "^Point d'entrée : " "$ROOT/resultat/etat.md" 2>/dev/null | sed "s/^Point d'entrée : //")
+  IFS=', ' read -ra ENTREES <<< "$LIGNE"
+  if [ ${#ENTREES[@]} -eq 0 ] || [[ "$LIGNE" == "à déterminer"* ]]; then
+    echo "Point d'entrée inconnu : fixe la ligne « Point d'entrée : » d'etat.md, ou passe les objets en argument." >&2
+    exit 1
+  fi
+  [ -d "$ROOT/procedures/code_projet" ] && [[ " ${ENTREES[*]} " != *" procedures/code_projet "* ]] && ENTREES+=(procedures/code_projet)
 fi
 
 # Corpus : un fichier par objet, sources sans commentaires (// hors URL)
@@ -71,7 +77,7 @@ done > "$TMP/.liens"
     done
   done >> "$TMP/.liens"
 
-# Procédure appelée par un nom construit (`ÉvalueExpression("DAS2_T_"+nAnnee+…)`) :
+# Procédure appelée par un nom construit (`ÉvalueExpression("CALCUL_"+nAnnee+…)`) :
 # mène à la collection qui déclare une procédure commençant par le préfixe
 ( cd "$TMP" && grep -oiE '\b(ÉvalueExpression|EvalueExpression|ExécuteTraitement|Exécute)\s*\(\s*"[A-Za-z0-9_]+"\s*\+' -- * 2>/dev/null ) \
   | sed -E 's/^([^:]+):.*"([A-Za-z0-9_]+)".*/\1 \2/' | sort -u | while read -r f pre; do

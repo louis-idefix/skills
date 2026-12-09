@@ -19,7 +19,7 @@ Code : [code.md](code.md) · sources : [sources/](sources/)
 
 | Paramètre ou variable lue | Origine | Rôle |
 |---|---|---|
-| EDI_SUIVI_DAS.CHX_ETAPE | fenêtre appelante | filtre sur l'étape |
+| FACTURE_LISTE.COMBO_ETAT | fenêtre appelante | filtre sur l'état de la facture |
 
 ## 3. Source de données et sélection
 

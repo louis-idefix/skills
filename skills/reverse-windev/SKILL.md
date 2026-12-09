@@ -1,12 +1,12 @@
 ---
 name: reverse-windev
 argument-hint: "[sync | analyse [<catégorie>/<NOM> …] | carto | decoupage | redaction [feature-<nom> …]] [--observe]"
-description: Orchestre le reverse de l'application WinDev eddas2 — une fiche par objet, une cartographie, puis un lot par fonctionnalité prêt pour frame-lot --reverse — et tient à jour docs/reverse/resultat/etat.md.
+description: Orchestre le reverse d'une application WinDev — une fiche par objet, une cartographie, puis un lot par fonctionnalité prêt pour frame-lot --reverse — et tient à jour docs/reverse/resultat/etat.md.
 model: opus
 effort: medium
 disable-model-invocation: true
 metadata:
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # Reverse WinDev
@@ -35,8 +35,9 @@ Chaque argument commence par la synchronisation. Une phase lancée seule ne lanc
 Toujours en premier : c'est ce qui permet de reprendre après une interruption.
 
 1. **`docs/reverse/resultat/etat.md` absent** : crée `docs/reverse/resultat/`, puis `etat.md` au modèle de `reverse.md`, avec la phase `analyse` et sans aucun objet, et `conventions.md` avec son seul titre. Un `etat.md`, un `conventions.md` ou un `conventions/` restés à la racine de `docs/reverse/` (ancienne organisation) se déplacent dans `resultat/` (`git mv` s'ils sont suivis).
+   **En-tête.** Le titre porte le nom du projet WinDev : lis-le dans les sources (collection `procedures_globales_de_<projet>`, code du projet, en-tête d'un export PDF), sinon demande-le à l'utilisateur. La ligne `Point d'entrée` donne la première fenêtre du projet, plus `procedures/code_projet` s'il existe : la première fenêtre se lit dans le code du projet, sinon c'est la fenêtre de menu qu'aucune autre n'ouvre (graphe d'appel du point 2 de l'analyse). Tant qu'elle n'est pas sûre, la ligne vaut `à déterminer`, et tu la fixes au plus tard avant de lancer la cartographie, en demandant à l'utilisateur si le code ne tranche pas. Un `etat.md` sans ligne `Point d'entrée` (ancien modèle) la reçoit à la synchronisation.
 2. **Ranger les sources.** Les fichiers en `mv` (`git mv` s'ils sont suivis), jamais de copie :
-   - un fichier à plat à la racine d'une catégorie (`classes/code_brut_cDASEDI.md`) devient un objet : `classes/cDASEDI/sources/code-brut.md`. Le nom de l'objet est celui du fichier, sans le préfixe `code_brut_` et sans l'extension ;
+   - un fichier à plat à la racine d'une catégorie (`classes/code_brut_cExport.md`) devient un objet : `classes/cExport/sources/code-brut.md`. Le nom de l'objet est celui du fichier, sans le préfixe `code_brut_` et sans l'extension ;
    - dans un dossier objet, tout fichier autre que `fiche.md` et `code.md` part dans `sources/`, sous son nom canonique : `*.pdf` → `export-windev.pdf`, `code_brut*.md` ou `code-brut*.md` → `code-brut.md`, `Table.xlsx` → `table.xlsx`, `Export.xlsx` → `donnees.xlsx`. Un autre fichier garde son nom ;
    - deux fichiers visant le même nom canonique : c'est un problème de sources, à trancher toi-même (point 6) ;
    - chaque `export-windev.pdf` a son texte, `export-windev.txt` à côté de lui. Extrais-le s'il manque ou s'il est plus ancien que le PDF, en un seul appel : `for p in docs/reverse/*/*/sources/export-windev.pdf; do t=${p%.pdf}.txt; [ "$t" -nt "$p" ] || pdftotext -layout "$p" "$t"; done`. C'est le seul fichier de `sources/` que tu crées : les analystes et tes recherches lisent ce texte, jamais le PDF.
@@ -52,7 +53,7 @@ Toujours en premier : c'est ce qui permet de reprendre après une interruption.
 5. Recalcule les compteurs et la date de l'en-tête.
 6. **Problèmes de sources.** Tu les tranches toi-même, en expert, sans attendre l'utilisateur : fichier mal rangé, doublon, contenu sans rapport avec son nom, fichier vide ou illisible, catégorie inconnue. Choisis la décision qui garde le reverse juste et le moins de travail perdu, par exemple :
    - un contenu rangé dans la mauvaise catégorie (une classe dans `procedures/`) : déplace-le vers la bonne, sous le nom de l'objet qu'il contient ;
-   - un doublon exact d'un autre objet : passe-le à ➖ avec la raison (`— doublon de classes/cMapi32`), et analyse seulement l'original ;
+   - un doublon exact d'un autre objet : passe-le à ➖ avec la raison (`— doublon de classes/cMessagerie`), et analyse seulement l'original ;
    - deux sources concurrentes pour un même objet : garde la plus complète ou la plus récente sous le nom canonique, range l'autre dans `sources/` sous son nom d'origine, et dis-le à l'analyste dans le `Contexte de l'orchestrateur` ;
    - une catégorie inconnue dont le contenu relève évidemment d'une catégorie connue : déplace ses objets ; sinon passe-les à ➖ ;
    - une source vide ou absente (`code-brut.md` sans une ligne de code, pas de `code-brut.md`) : l'objet reste à ⬜ et s'analyse avec ce qu'il a, mais l'export PDF perd du code (`windev.md`). Ajoute donc une ligne « À exporter » qui demande la source manquante. Un `code-brut.md` partiel n'est pas un problème : l'utilisateur peut n'y coller que ce que le PDF a perdu.
@@ -69,17 +70,17 @@ Le **périmètre** : les objets à ⬜ ou 🔄 (un 🔄 est une analyse interrom
 **L'ordre est ta décision d'expert.** Une fiche cite les fiches de ses dépendances : plus elles existent tôt, moins l'analyste devine. Par défaut :
 
 1. les tables (`schemas/`), d'où découle tout le vocabulaire ;
-2. les procédures et les classes, appelées partout (une surcouche d'accès comme `XTB` d'abord) ;
-3. les fenêtres feuilles (appelées, qui n'ouvrent rien) avant celles qui les appellent, le menu (`MENUGEN`) en dernier. Le graphe d'appel se lit à bas coût : `grep -oE "Ouvre(Fille|Soeur)? *\( *[A-Za-z0-9_]+" docs/reverse/fenetres/*/sources/code-brut.md` ;
+2. les procédures et les classes, appelées partout (une surcouche d'accès aux fichiers d'abord) ;
+3. les fenêtres feuilles (appelées, qui n'ouvrent rien) avant celles qui les appellent, le point d'entrée (ligne `Point d'entrée` d'`etat.md`) en dernier. Le graphe d'appel se lit à bas coût : `grep -oE "Ouvre(Fille|Soeur)? *\( *[A-Za-z0-9_]+" docs/reverse/fenetres/*/sources/code-brut.md` ;
 4. les états, après les fenêtres qui les impriment.
 
 Écarte-toi de cet ordre quand le code le justifie, et dis pourquoi dans le rapport.
 
-1. Lance un sous-agent `reverse-analyste` par objet, trois au plus en même temps, en arrière-plan, avec la description `Analyse <type> <NOM>` (`Analyse table BENEF`) : c'est elle qui désigne l'agent dans le bilan de consommation. **Avant** chaque lancement, passe l'objet à 🔄 dans `etat.md` : c'est ce qui te dira, après une interruption, quelle analyse était en cours. Le `sed` du 🔄 et l'appel `Agent` partent dans la **même réponse** : un objet à 🔄 sans agent attend pour rien jusqu'au compte rendu suivant. Le prompt ne contient que :
+1. Lance un sous-agent `reverse-analyste` par objet, trois au plus en même temps, en arrière-plan, avec la description `Analyse <type> <NOM>` (`Analyse table CLIENT`) : c'est elle qui désigne l'agent dans le bilan de consommation. **Avant** chaque lancement, passe l'objet à 🔄 dans `etat.md` : c'est ce qui te dira, après une interruption, quelle analyse était en cours. Le `sed` du 🔄 et l'appel `Agent` partent dans la **même réponse** : un objet à 🔄 sans agent attend pour rien jusqu'au compte rendu suivant. Le prompt ne contient que :
    - le chemin de l'objet et sa catégorie ;
    - les fiches déjà faites qui lui serviront (ses tables, les procédures qu'il appelle, sa fenêtre appelante), en chemins ;
    - pour une table, une procédure ou une classe, ses **utilisateurs** : les objets qui s'en servent, avec les sources où l'usage apparaît. L'analyste n'a pas à les rechercher. Obtiens-les **uniquement** par `.claude/skills/reverse-windev/utilisateurs.sh <catégorie>/<NOM> [ALIAS]` (alias d'une table dans `conventions.md`), un appel par objet, sans autre commande dans le même appel : sa sortie se recopie telle quelle dans le prompt. Le script cherche par motifs d'usage, sans tenir compte de la casse, dans le code et dans les liaisons fichier des exports (une fenêtre peut lire une table sans une ligne de code). Retire de sa sortie les objets à ➖. `(aucun)` se transmet aussi : l'analyste sait alors qu'il n'a rien à chercher ;
-   - au besoin, une section `Contexte de l'orchestrateur` : ce que tu sais de cet objet et que ni les fiches ni `conventions.md` ne disent encore (« appelée par BENEF_FEN avec Gmod=2 après un `HLitRecherche` »). Pas de redite de `conventions.md` : l'analyste le lit.
+   - au besoin, une section `Contexte de l'orchestrateur` : ce que tu sais de cet objet et que ni les fiches ni `conventions.md` ne disent encore (« appelée par CLIENT_LISTE avec Gmod=2 après un `HLitRecherche` »). Pas de redite de `conventions.md` : l'analyste le lit.
 2. À chaque compte rendu :
    - vérifie la fiche : `grep -nE '^## ([0-9]+\. )?(Rôle|Dépendances|Anomalies et points d.attention|Questions ouvertes|Pistes pour la nouvelle version)' <fiche>` doit trouver les cinq sections. S'il en manque, relance une fois le même agent (`SendMessage`) avec la liste de ce qui manque ;
    - statut `fait` → ✅, `questions` → ❓ avec le nombre (`— 2 questions`), `bloqué` → ⬜ avec la raison en remarque ;
@@ -90,12 +91,14 @@ Le **périmètre** : les objets à ⬜ ou 🔄 (un 🔄 est une analyse interrom
 
 Mettre à jour `etat.md` et `conventions.md` :
 
-- **un changement de statut ou de compteur**, qui tient sur une ligne : `sed -i` ancré sur la ligne entière, sans `Read` préalable, et plusieurs dans le même appel (`sed -i -e 's/^- 🔄 SRVFISC$/- ✅ SRVFISC/' -e 's/^### Schémas — 9\/17$/### Schémas — 10\/17/' docs/reverse/resultat/etat.md`). Une ligne qui porte déjà une suite (`— 2 questions`) s'ancre sur son début (`s/^- 🔄 HONOR\b.*/…/`) ;
+- **un changement de statut ou de compteur**, qui tient sur une ligne : `sed -i` ancré sur la ligne entière, sans `Read` préalable, et plusieurs dans le même appel (`sed -i -e 's/^- 🔄 FAMILLE$/- ✅ FAMILLE/' -e 's/^### Schémas — 9\/17$/### Schémas — 10\/17/' docs/reverse/resultat/etat.md`). Une ligne qui porte déjà une suite (`— 2 questions`) s'ancre sur son début (`s/^- 🔄 FACTURE\b.*/…/`) ;
 - **tout le reste** (remarque, décision, convention, ligne « À exporter ») : `Edit`, après avoir lu la zone par `Read` avec `offset` et `limit` à partir d'un `grep -n`. L'outil refuse un fichier non lu, et le lire en entier est inutile. Il n'y a pas de Python sur la machine, et `sed` sur du texte multiligne est fragile.
 
 Terminé quand aucun objet du périmètre n'est à ⬜ ou 🔄 et qu'aucun analyste ne tourne. Sans argument, et si aucun objet du disque n'est plus à ⬜ ou 🔄, passe la phase à `cartographie` et enchaîne. Des lignes « À exporter » encore à ⬜ ne bloquent pas : la cartographie les traite comme des trous connus.
 
 ## 3. Cartographier
+
+Vérifie d'abord la ligne `Point d'entrée` d'`etat.md` : si elle vaut encore `à déterminer`, fixe-la (synchronisation, point 1), car la cartographie et `atteignable.sh` partent d'elle.
 
 Lance un seul `reverse-cartographe`, avec la description `Cartographie`. Son prompt : le chemin d'`etat.md`, et la liste des objets ajoutés ou refaits depuis la dernière cartographie, si elle existe.
 
@@ -138,7 +141,7 @@ Avec `--observe`, lis ensuite `.claude/references/observateur.md` et suis-le pou
 Termine chaque lancement par ce rapport, limité à ce lancement. Une ligne par élément, aucune section vide (omets-la) :
 
 ```markdown
-## Reverse eddas2 — phase <phase>
+## Reverse <application> — phase <phase>
 
 Analyse <fait>/<total> · Cartographie <✅|⬜> · Découpage <✅|⬜> · Rédaction <fait>/<total>
 Consommation (avec `--observe`) : <total éq.>, surtout <étape ou objet le plus coûteux> · piste : <meilleure piste> ([bilan](<lien>))

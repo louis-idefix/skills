@@ -6,7 +6,7 @@ model: opus
 effort: high
 disable-model-invocation: true
 metadata:
-  version: 1.5.0
+  version: 1.5.2
 ---
 
 # Lot → specs → tickets
@@ -44,14 +44,16 @@ Les étapes restent les mêmes, avec ces différences :
   > **R (agent) :** <ta décision> — <sa raison : cadrage, catalogue, réponse probable, reproduire, ou résultat faux évité>
   ```
 
-  Une décision qui s'avère valoir pour d'autres lots (même notion, même motif WinDev) n'a pas été vue au cadrage : décide-la pour ce lot, et signale-la dans ton rapport final, avec la proposition de relancer `/cadrer-reverse <labels>` sur les lots concernés.
-- **Étape 5** : chaque spec et chaque ticket portent une ligne `Sources reverse : <liens des fiches>`, reprise des points qu'ils couvrent. L'agent d'`implement-lot` y lira les règles exactes (messages, valeurs codées, formats). Chaque spec a aussi une section `## Points d'attention`, qui reprend **toutes** les anomalies de ses points, avec leur référence (`BENEF1 A-05`) et la décision de l'étape 3 :
+  Une décision qui s'avère valoir pour d'autres lots (même notion, même motif WinDev) n'a pas été vue au cadrage : décide-la pour ce lot, et signale-la dans ton rapport final (voir **Fin**).
+- **Étape 5** : chaque spec et chaque ticket portent une ligne `Sources reverse : <liens des fiches>`, reprise des points qu'ils couvrent. L'agent d'`implement-lot` y lira les règles exactes (messages, valeurs codées, formats). Chaque spec a aussi une section `## Points d'attention`, qui reprend **toutes** les anomalies de ses points, avec leur référence (`CLIENT_FICHE A-05`) et la décision de l'étape 3 :
   - `reproduite` : comportement d'origine, à reproduire tel quel ;
   - `corrigée` : comportement de l'original, puis comportement voulu dans la cible. L'écart est voulu : la fiche ne fait plus foi sur ce point.
 
   Chaque ticket reprend les points d'attention qui le concernent. Un parcours de recette qui touche une décision `(agent)` l'énonce dans son `Attendu`, pour que la QA la voie et la conteste.
 - **Étape 6** : présente le récapitulatif sans attendre d'accord, puis enchaîne sur la publication. Tu juges seul la granularité, les arêtes et les coutures, selon les règles des étapes 4 et 5.
-- **Fin** : ajoute au rapport le nombre de décisions `(agent)`, les anomalies corrigées avec leur raison, et les décisions transverses à porter au cadrage.
+- **Fin** : ajoute au rapport le nombre de décisions `(agent)`, les anomalies corrigées avec leur raison, et les décisions transverses relevées à l'étape 3, chacune avec les lots qu'elle touche.
+
+  Avant de proposer `/cadrer-reverse`, relis la ligne `Lots cadrés` de `docs/reverse/resultat/cadrage.md`. Le cadrage se lance normalement une fois, juste après `/reverse-windev` : la plupart des lots y figurent déjà. Propose `/cadrer-reverse <labels>` **seulement** pour les lots concernés absents de cette ligne, avec ces seuls labels. Si tous y figurent, ne propose aucune relance : la décision transverse reste signalée dans le rapport, et l'utilisateur juge s'il faut la reporter au cadrage.
 
   **Blocages amont** : un ticket qui s'appuie sur ce qu'un lot amont livre (entité, colonne, endpoint, composant, comme l'entité du dossier ou le champ Commune) est bloqué par le ticket amont qui le livre. Trouve ce ticket dans `docs/lots/<amont>/etat.md` (titres des tickets), et au besoin dans son corps (`gh issue view`). Si aucun ticket amont ne le livre seul, prends le dernier ticket de la spec amont qui le porte. Si le ticket amont est déjà fermé, n'ajoute pas l'arête. L'arête s'écrit `bloqué par #<n> (<lot amont>)` et s'ajoute aux arêtes internes au lot. Un ticket sans dépendance réelle sur l'amont n'en reçoit pas : il reste parallélisable.
 
@@ -109,7 +111,7 @@ Rédige les brouillons dans ton scratchpad ; rien n'est publié avant l'étape 6
 
 - **Specs** : lis `~/.claude/plugins/marketplaces/mattpocock/skills/engineering/to-spec/SKILL.md` et suis son processus et son template, sections traduites en français. Ajoute en fin de spec une section `## Questions et réponses` qui reprend les échanges de l'étape 3 pour ses points, et une ligne `Points du lot : <Section> <n>, …`. La validation des coutures de test se fait dans le récapitulatif de l'étape 6.
 - **Tickets** : lis `~/.claude/plugins/marketplaces/mattpocock/skills/engineering/to-tickets/SKILL.md` et découpe chaque spec selon ses règles (tracer bullets, arêtes de blocage, expand–contract pour les refactors larges), avec son template d'issue. Le corps commence par `## Spec` suivi de `#<spec>`. Une arête peut traverser deux specs. Une spec bug commence par un ticket `Diagnostic : <symptôme>`, à traiter avec `/diagnosing-bugs`, qui bloque les tickets de correction.
-- **Recette** : pour chaque ticket, rédige 1 ou 2 parcours utilisateur qui prouvent que la correction ou la feature est livrée, au format de `lot.md`.
+- **Recette** : pour chaque ticket, rédige 1 ou 2 parcours utilisateur qui prouvent que la correction ou la feature est livrée, au format de `lot.md`. Un ticket dont l'écran arrive avec un ticket ultérieur se recette sans interface (SQL, API ou commande, mode opératoire complet) : jamais de parcours sur un écran que ni lui ni ses bloqueurs ne livrent.
 - **Remontées boilerplate** : pour chaque ticket repéré à l'étape 2, rédige la spec courte de ce que le boilerplate devra offrir, au format de `lot.md`, sans le métier du projet.
 
 Chaque ticket rappelle les règles de code de `CLAUDE.md` qui le concernent :

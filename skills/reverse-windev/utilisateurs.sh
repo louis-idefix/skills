@@ -25,7 +25,7 @@ case "$CAT" in
     [ -n "$PROCS" ] || { echo "(aucune procédure déclarée dans $OBJ/sources/code-brut.md)"; exit 0; }
     MOTIF="\\b($PROCS)\\s*\\(" ;;
   classes)
-    # Le nom déclaré (« cDasEDI est une Classe ») peut différer du nom du dossier (cDASEDI)
+    # Le nom déclaré (« cExport est une Classe ») peut différer du nom du dossier (CEXPORT)
     DECL=$(grep -oiE '^\s*[A-Za-z_][A-Za-z0-9_]*\s+est une classe' "$ROOT/$OBJ/sources/code-brut.md" 2>/dev/null | awk '{print $1}' | head -1)
     NOM=${DECL:-$NOM}
     MOTIF="\\b(est une?|est un objet|allouer une?)\\s+$NOM\\b|\\b$NOM::" ;;

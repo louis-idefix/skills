@@ -4,7 +4,7 @@ Profil lu par `.claude/references/observateur.md`.
 
 ## Périmètre
 
-`frame-lot-<label>` : le label du lot (ex. `frame-lot-retour-2026-11-19`, `frame-lot-feature-beneficiaires`). Avec `--reverse`, ajoute `-reverse` (`frame-lot-feature-beneficiaires-reverse`).
+`frame-lot-<label>` : le label du lot (ex. `frame-lot-retour-2026-11-19`, `frame-lot-feature-clients`). Avec `--reverse`, ajoute `-reverse` (`frame-lot-feature-clients-reverse`).
 
 ## Étapes
 

@@ -1,6 +1,6 @@
 # Modèle : fiche de fenêtre
 
-Modèle tiré de `fenetres/BENEF1` et `fenetres/BENEF_FEN`. Une section qui ne s'applique pas reste, avec « Sans objet » et la raison en une ligne : la cartographie compte sur des titres stables.
+Modèle tiré d'une fenêtre de fiche et de sa fenêtre de liste. Une section qui ne s'applique pas reste, avec « Sans objet » et la raison en une ligne : la cartographie compte sur des titres stables.
 
 Consignes par section :
 

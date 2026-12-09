@@ -2,7 +2,7 @@
 
 Un fichier de procédures globales regroupe des procédures sans lien entre elles. La fiche les documente **une par une**, chacune avec sa signature, son contrat et ses appelants. L'orchestrateur te donne les objets qui citent la collection ; l'appelant de chaque procédure s'y trouve par `grep -n '<PROCEDURE> *('`.
 
-Une procédure qui fait de l'accès aux données pour tout le monde (une surcouche comme `XTB`) mérite une description exhaustive : toutes les fiches vont s'y référer. Donne alors chaque valeur de paramètre possible et son effet.
+Une procédure qui fait de l'accès aux données pour tout le monde (une surcouche des fonctions H*, appelée par la plupart des fenêtres) mérite une description exhaustive : toutes les fiches vont s'y référer. Donne alors chaque valeur de paramètre possible et son effet.
 
 ```markdown
 # <NOM> : <thème de la collection>
@@ -15,13 +15,13 @@ Code : [code.md](code.md) · sources : [sources/](sources/)
 
 | Procédure | Rôle | Appelée par |
 |---|---|---|
-| [XTB](#xtb) | Surcouche de lecture HFSQL | 34 objets |
+| [ACCES_HF](#acces_hf) | Surcouche de lecture HFSQL | 34 objets |
 
 ## 2. Procédures
 
-### XTB
+### ACCES_HF
 
-    XTB(nomfic, ncle, valcle, ordre)
+    ACCES_HF(nomfic, ncle, valcle, ordre)
 
 | Paramètre | Sens | Valeurs |
 |---|---|---|
@@ -34,7 +34,7 @@ Comportement :
 
 Règles et effets de bord : <variables globales lues ou écrites, fichiers touchés, messages>
 
-Appelée par : fenêtre [BENEF1](../../fenetres/BENEF1/fiche.md), …
+Appelée par : fenêtre [CLIENT_FICHE](../../fenetres/CLIENT_FICHE/fiche.md), …
 
 ## 3. Dépendances
 
