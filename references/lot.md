@@ -1,6 +1,6 @@
 ---
 metadata:
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # Fichiers d'un lot
@@ -131,3 +131,28 @@ Fichiers : <chemins dans ce projet>
 ```
 
 Une remontée de type `correspondance` vient de `/cadrer-reverse` : elle reporte une entrée nouvelle du catalogue `.claude/references/correspondances-windev.md`. Son titre est `## ⬜ <motif> — cadrage <application>`, sa ligne `Fichiers` pointe le catalogue, et son corps recopie l'entrée.
+
+## Lot express
+
+Un lot créé à partir d'une **spec déjà publiée et prête**, sans passer par `frame-lot` : spec clonée d'un autre projet, ou rédigée à la main. Il n'y a ni revue question par question ni découpage, car la spec fait foi telle qu'elle est écrite. Le crée le skill qui rencontre une spec sans lot (`implement-lot`, `dispatch-lot`) : il suit cette section et ne la recopie pas.
+
+Une spec est **sans lot** quand elle n'a aucun label `feature-*` ni `retour-*` et n'apparaît dans aucun `docs/lots/*/etat.md`. Si l'argument est un ticket dont la spec parente est sans lot, le lot express se crée pour cette spec.
+
+**Tickets du lot express** :
+
+- la spec a des sous-tickets : ce sont les tickets du lot, avec leurs dépendances natives ;
+- elle n'en a pas : la spec est son **propre ticket**. Un seul agent la livre d'un bloc, en un seul commit.
+
+**Trop grosse pour un lot express.** Une spec sans sous-tickets qui ne tient pas en un seul ticket passe par `frame-lot`, qui la découpera. C'est le cas quand elle couvre plusieurs écrans ou couches livrables séparément, quand elle combine un changement de schéma ou un import avec des écrans, quand elle dépasse une dizaine de critères d'acceptation, ou quand c'est un bug dont la cause reste à trouver (il faut un ticket de diagnostic). Dans ce cas, n'écris rien et indique les deux commandes à lancer :
+
+```
+gh issue view <n> --json body -q .body > lot-<nom-court>.md
+/frame-lot lot-<nom-court>.md
+```
+
+**Création**, dans la branche où le lot sera implémenté :
+
+1. Label `feature-<nom-court>`, tiré du titre de la spec. Crée-le s'il manque (`gh label create`), puis pose-le sur la spec et sur ses sous-tickets, avec `ready-for-agent` s'il manque.
+2. `etat.md` au modèle ci-dessus, avec toutes les cases à ⬜. L'en-tête porte `Lot express depuis #<spec>`, et la ligne `Points :` de la spec vaut `spec #<n> (lot express)`. Une spec qui est son propre ticket donne la ligne `- ⬜ #<n> <titre de la spec>`. Il n'y a pas de section « Écartés ».
+3. `recette.md` au modèle ci-dessus : 1 ou 2 parcours par ticket, tirés des critères d'acceptation, avec les mêmes règles (pas d'écran qui n'existe pas encore).
+4. Ni `specs.md` (l'issue est la spec) ni remontée boilerplate à la création. Si le code livré touche le core, l'entrée de `boilerplate.md` s'ajoute après coup, à partir du compte rendu.

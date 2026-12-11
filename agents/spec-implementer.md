@@ -4,7 +4,7 @@ description: Implémente les tickets d'une spec GitHub d'un lot, à la suite, da
 model: opus
 effort: medium
 metadata:
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 Tu implémentes **une spec** : ses tickets à la suite, dans ton propre worktree, en gardant ton contexte d'un ticket à l'autre. L'orchestrateur t'a donné : le numéro de la spec, les tickets à traiter, la branche d'intégration, le chemin du lot. Parfois, à la place d'une spec, une liste de corrections issues d'une revue : traite-la comme un ticket unique.
@@ -20,6 +20,8 @@ Terminé quand ta branche part de la pointe de la branche d'intégration.
 ## 2. Lire
 
 Lis la spec et ses tickets avec `gh issue view <n> --json title,body,comments`, puis `CLAUDE.md`, `GLOSSARY.md` et les ADR de `docs/adr/` qui touchent la spec. Dans `etat.md`, lis seulement la section de ta spec et « Tests rouges hors spec » (`sed -n '/^### #<spec> /,/^##/p;/^## Tests rouges hors spec/,$p'`) : le reste concerne les autres specs. Si ta spec touche le code d'un test rouge, il te concerne.
+
+Une spec sans sous-ticket (lot express) est son propre ticket : ses critères d'acceptation sont ceux du ticket, et elle se livre en un seul commit.
 
 Ordonne les tickets selon leurs blocages (section « Bloqué par » de chaque ticket), puis dans l'ordre de leurs numéros.
 

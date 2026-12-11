@@ -22,6 +22,8 @@ Pour un retour, la date du lot se lit dans le nom du fichier. Pour une feature, 
 | Traiter plusieurs tickets | `/implement-lot #88 #89` |
 | Traiter une plage de tickets | `/implement-lot #86-#95` |
 | Traiter tous les tickets d'une spec | `/implement-lot #70` |
+| Traiter une spec sans lot (clonée, écrite à la main) | `/implement-lot #141` : propose un lot express et demande confirmation. Spec trop grosse : renvoie vers `/frame-lot` |
+| Idem, sans confirmation | `/implement-lot #141 --express` |
 | Relancer un ticket ❓ après avoir répondu | répondre en commentaire sur le ticket, retirer `needs-info`, puis relancer la même commande |
 | Ajouter le bilan de consommation en fin de cycle | ajouter `--observe`, ex. `/implement-lot #70 --observe` |
 

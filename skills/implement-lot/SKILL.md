@@ -1,12 +1,12 @@
 ---
 name: implement-lot
-argument-hint: "[#n | #n #m | #n-#m | #spec | docs/lots/<label>] [--observe]"
+argument-hint: "[#n | #n #m | #n-#m | #spec | docs/lots/<label>] [--express] [--observe]"
 description: Implémente les specs d'un lot, un sous-agent neuf par spec, en suivant la frontière des dépendances, et tient à jour etat.md, recette.md et boilerplate.md.
 model: opus
 effort: medium
 disable-model-invocation: true
 metadata:
-  version: 3.1.0
+  version: 3.2.0
 ---
 
 # Implémenter un lot
@@ -15,9 +15,14 @@ Tu es l'**orchestrateur**. Tu n'implémentes aucun ticket toi-même : chaque spe
 
 Lis d'abord `.claude/references/lot.md` : modèles des fichiers du lot et qui les écrit. Tu es le seul à écrire `etat.md`, `recette.md` et `boilerplate.md`.
 
-Arguments : les specs ou tickets à traiter (`#70`, `#86-#95`, `#86 #91`), ou le chemin du lot (son dossier ou son `etat.md`) pour le traiter en entier. Le lot se déduit du ticket : son label `retour-*` ou `feature-*` nomme le dossier `docs/lots/<label>/`. Une spec désigne tous ses tickets ; un ticket seul est traité par l'agent de sa spec, limité aux tickets demandés. Sans argument, liste les lots de `docs/lots/` qui ont des tickets ouverts et demande lequel traiter. `--observe` ajoute le bilan de consommation en fin de cycle (section 4).
+Arguments : les specs ou tickets à traiter (`#70`, `#86-#95`, `#86 #91`), ou le chemin du lot (son dossier ou son `etat.md`) pour le traiter en entier. Le lot se déduit du ticket : son label `retour-*` ou `feature-*` nomme le dossier `docs/lots/<label>/`. Une spec désigne tous ses tickets ; un ticket seul est traité par l'agent de sa spec, limité aux tickets demandés. Une spec sans lot reçoit un **lot express** (section 1). Sans argument, liste les lots de `docs/lots/` qui ont des tickets ouverts et demande lequel traiter. `--express` crée le lot express sans demander de confirmation. `--observe` ajoute le bilan de consommation en fin de cycle (section 4).
 
 ## 1. Préparer
+
+**Spec sans lot.** Si la spec demandée, ou la spec parente du ticket demandé, n'appartient à aucun lot, crée un lot express en suivant la section « Lot express » de `lot.md`. Ne lis que la spec et la liste de ses sous-tickets ; le code reste aux sous-agents.
+
+- **Elle tient en un lot express** : sans `--express`, demande une confirmation en une seule question. Elle indique le label proposé, les tickets (ou « la spec est son propre ticket ») et les parcours de recette prévus. Avec `--express`, enchaîne sans demander. Passe ensuite directement aux points 3 à 5 : le label ne se crée et les fichiers ne s'écrivent qu'au point 6, une fois la branche de départ vérifiée et le worktree d'intégration ouvert.
+- **Elle est trop grosse** : arrête-toi sans rien écrire, et donne la raison et les commandes `frame-lot` de `lot.md`. `--express` ne contourne pas cet arrêt.
 
 1. Lis l'en-tête d'`etat.md` et les seules lignes de specs et de tickets, sans les remarques : `grep -nE '^(Label|### #|- (⬜|✅|❓) #)' etat.md`. Le label du lot est dans l'en-tête.
 2. Liste les tickets du lot sur GitHub (label du lot), avec leur état, leurs labels, leur spec et `issue_dependencies_summary` (`docs/agents/issue-tracker.md`). Le **périmètre** : tickets ouverts, à ⬜ ou ❓ dans `etat.md` (un ❓ dont l'utilisateur a retiré `needs-info` a reçu sa réponse en commentaire), dans la plage demandée, regroupés par spec.
@@ -26,6 +31,7 @@ Arguments : les specs ou tickets à traiter (`#70`, `#86-#95`, `#86 #91`), ou le
    - **elle n'existe pas** : crée-la depuis la branche de départ et retiens celle-ci par `git config branch.lot/<label>.depart <branche de départ>`.
    - **elle existe** : la branche de départ doit être la sienne. C'est le cas si elle vaut `branch.lot/<label>.depart`, ou, sans cette clé, si `lot/<label>` est déjà contenue dans la branche de départ (`git merge-base --is-ancestor lot/<label> HEAD`). Dans ce cas, enregistre la clé. Rebase ensuite `lot/<label>` sur la branche de départ dans le worktree d'intégration, pour partir d'une base à jour. En cas de conflit, `git rebase --abort` et arrête-toi en le signalant.
 5. Ouvre un worktree dédié à la branche d'intégration, à côté du dépôt (`git worktree add ../<dépôt>-<label> lot/<label>`), s'il n'existe pas encore. Les fusions s'y font et le checkout de l'utilisateur reste intact. Si ce checkout a des modifications non commitées, signale-les : elles ne seront pas dans la branche d'intégration.
+6. **Lot express** : crée et pose le label sur GitHub, écris `docs/lots/<label>/etat.md` et `recette.md` dans le worktree d'intégration, puis commite-les en un seul commit `docs(lot): lot express #<spec>`. Fais ensuite les points 1 et 2 sur ce lot.
 
 **Blocage.** Ne démarre pas si la branche de départ est `main` ou `preprod`, branches de production, ni si la branche d'intégration existe et que la branche de départ n'est pas la sienne. N'écris rien, ne lance aucun sous-agent. Explique à l'utilisateur pourquoi tu bloques et ce qu'il doit faire :
 
@@ -48,7 +54,7 @@ La **frontière** : specs du périmètre qui ont encore des tickets à traiter, 
 3. Reporte le compte rendu dans les fichiers du lot. Avant chaque `Edit`, lis la zone à modifier par `Read` avec `offset` et `limit`, le numéro de ligne venant d'un `grep -n` : l'outil refuse un fichier non lu, et le lire en entier est inutile. Modifie les fichiers du lot par `Edit` seulement : il n'y a pas de Python sur la machine, et un script `sed` sur du texte multiligne est fragile.
    - chaque ticket à ✅ (fait, diagnostic) ou ❓ (bloqué, question en dessous) dans `etat.md` ;
    - remarques → sous le ticket dans `etat.md` ;
-   - écart avec la remontée → remarque d'implémentation sous l'entrée du ticket dans `boilerplate.md` ;
+   - écart avec la remontée → remarque d'implémentation sous l'entrée du ticket dans `boilerplate.md`. Pour un ticket de lot express qui touche le core sans avoir d'entrée, ajoute-la en fin de fichier, au modèle de `lot.md` ;
    - écart avec la recette → ajuste les parcours du ticket dans `recette.md` pour qu'ils décrivent ce qui est livré, et note-le en remarque dans `etat.md`. Un parcours qui demande un écran pas encore livré passe sous le ticket qui livre cet écran ; à sa place, le ticket reçoit un parcours sans interface au format de `lot.md` (SQL, API ou commande, tiré du code livré) ;
    - tests rouges hors spec → section « Tests rouges hors spec » d'`etat.md` : ajoute les nouveaux à ⬜ avec la spec qui les a vus, passe à ✅ ceux qui sont repassés verts.
 4. Quand tous les tickets d'une spec sont fermés, ferme la spec.
@@ -64,7 +70,7 @@ Terminé quand chaque point de la revue est corrigé ou noté en remarque dans `
 
 ## 4. Rapport
 
-La branche d'intégration doit compter un commit par ticket livré, un `docs(lot)` par spec et un pour la revue, rien d'autre. Ne supprime rien en cours de route. Une fois tout le lot fusionné, supprime les worktrees des sous-agents, leurs branches `spec-*` et `revue-*` et les branches `worktree-agent-*` du harness, mais garde le worktree d'intégration. Supprime les branches depuis le worktree d'intégration (`git -C <worktree d'intégration> branch -d spec-<n>`) : elles y sont fusionnées en avance rapide, alors que `-d` les refuse depuis la branche de départ. `revue-*` fait exception, car son commit a été amendé avec les remarques : vérifie que `git diff --stat revue-<label> lot/<label>` ne touche que `docs/lots/`, puis supprime-la par `-D`. Les tests en Docker laissent des fichiers qui appartiennent à root : supprime-les par `docker run --rm -v <dossier des worktrees>:/w alpine rm -rf …` avant `git worktree remove`.
+La branche d'intégration doit compter un commit par ticket livré, un `docs(lot)` par spec, un pour la revue et un pour la création d'un lot express, rien d'autre. Ne supprime rien en cours de route. Une fois tout le lot fusionné, supprime les worktrees des sous-agents, leurs branches `spec-*` et `revue-*` et les branches `worktree-agent-*` du harness, mais garde le worktree d'intégration. Supprime les branches depuis le worktree d'intégration (`git -C <worktree d'intégration> branch -d spec-<n>`) : elles y sont fusionnées en avance rapide, alors que `-d` les refuse depuis la branche de départ. `revue-*` fait exception, car son commit a été amendé avec les remarques : vérifie que `git diff --stat revue-<label> lot/<label>` ne touche que `docs/lots/`, puis supprime-la par `-D`. Les tests en Docker laissent des fichiers qui appartiennent à root : supprime-les par `docker run --rm -v <dossier des worktrees>:/w alpine rm -rf …` avant `git worktree remove`.
 
 Une fois le nettoyage fait, fusionne la branche d'intégration en `--no-ff` dans la branche de départ, depuis le checkout de l'utilisateur. S'il n'est plus sur la branche de départ, arrête-toi et signale-le. Des modifications non commitées n'empêchent pas la fusion si elles ne touchent aucun fichier modifié par le lot (`git merge` refuse de lui-même dans le cas contraire) : mentionne-les dans le rapport. Puis avance `lot/<label>` sur la branche de départ en `--ff-only` dans le worktree d'intégration. Les deux branches pointent alors sur le même commit.
 
