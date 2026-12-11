@@ -19,6 +19,7 @@ flowchart TD
 
     SKILL --> |"4"| REDACTEUR["Rédacteur (agent)"]
     REDACTEUR --> |"Rédaction d'une spec brute"|REVERSEREDACTEUR["lot/feature-**.md"]
+    SKILL-->|"--observe"|OPTI["report optimisation"] 
 
 
     SKILLREVERSECADRAGE[("SKILL - /cadrer-reverse")] 
@@ -31,13 +32,19 @@ flowchart TD
     CADRAGE -->RESULTAT["dossier résultat"]
 
     RESULTAT --> SKILLFRAMELOT[("SKILL - /frame-lot")]
+    SKILLFRAMELOT-->CREATELOTS["Création docs/lot (etat.md / recette.md /spec.md)"] 
     SKILLFRAMELOT-->MATTPOCOCKSPEC["/to-spec | /to-ticket"] 
     MATTPOCOCKSPEC-->|"création d'une spec + tickets avec intégration boilerplate comprise"|ISSUES["issues-github"] 
-    MATTPOCOCKSPEC-->|"--observe"|OPTI["report optimisation"] 
+    SKILLFRAMELOT-->|"--observe"|OPTI["report optimisation"] 
+
+
+
 
     ISSUES --> SKILLIMPLEMENTLOT[("SKILL - /implement-lot")]
     SKILLIMPLEMENTLOT-->|"implementation (agent)"|SPECIMPLEMENTER("/spec-implementer")
     SKILLIMPLEMENTLOT-->|"matt-pocock (agent)"|CODEREVIEW("/code-review")
     SKILLIMPLEMENTLOT-->|"matt-pocock (agent)"|TDD("/tdd")
+    SKILLIMPLEMENTLOT-->|"--express"|EXPRESS[/"minimal docs/lot (etat.md / recette.md)"/] 
+    SKILLIMPLEMENTLOT-->|"--observe"|OPTI[/"report optimisation"/] 
 ```
 
