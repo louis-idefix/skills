@@ -29,6 +29,16 @@ Pour un retour, la date du lot se lit dans le nom du fichier. Pour une feature, 
 
 Fais `/clear` avant chaque lancement : l'orchestrateur garderait sinon tout le contexte du lancement précédent. Le lot se déduit du label du ticket. Seuls les tickets ouverts, sans bloqueur ouvert et sans `needs-info` sont lancés. Les autres restent en attente et apparaissent dans le rapport. Lance la commande depuis la branche de travail (`dev`), jamais depuis `main` ou `preprod`.
 
+## /dispatch-lot : cloner une spec dans d'autres projets
+
+| Je veux… | Commande |
+|---|---|
+| Cloner une spec et ses tickets dans certains projets | `/dispatch-lot #141 IDRABO DAS` |
+| Cloner une spec dans tous les autres projets | `/dispatch-lot #141 --all` |
+| Reporter un correctif dans tous les clones | `/dispatch-lot clone-DETVTS-141 --all --fix "ajouter un bouton supprimer"` |
+
+Les clones partagent le label `clone-<PROJET source>-<n>` ; leurs numéros changent d'un projet à l'autre. Aucun fichier n'est écrit dans les projets cibles : lance ensuite `/implement-lot #<spec du clone>` dans chacun, qui crée le lot express.
+
 ## /update-folder : propager l'entité Folder
 
 | Je veux… | Commande |
